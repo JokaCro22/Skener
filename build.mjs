@@ -29,7 +29,7 @@ for(const [i,piece] of pieces.entries()){
  writeFileSync(dir+'/'+i+'.bin',bytes);size+=bytes.length
 }
 console.log({date,count,stores:stores.length,size})
-for(const file of ['scanner.js','ZXING-LICENSE.txt','WASM-LICENSE.txt'])copyFileSync(file,'public/'+file)
+for(const file of ['locations.json','scanner.js','ZXING-LICENSE.txt','WASM-LICENSE.txt'])copyFileSync(file,'public/'+file)
 const html=readFileSync('index.html','utf8').replace("el.src='/scanner.js'","el.src='./scanner.js'").replace('<script>',()=>'<script>const priceRoot="./'+name+'/",priceDate="'+date+'";</script><script src="./static.js"></script><script>').replaceAll("await fetch('/","await staticFetch('/").replace('await fetch(url)','await staticFetch(url)')
 writeFileSync('public/index.html',html)
 copyFileSync('static.js','public/static.js')

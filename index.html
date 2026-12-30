@@ -138,12 +138,31 @@ nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
 #basketResults h3{margin:21px 0 6px;font-size:16px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:18px;background:var(--ink);color:white;box-shadow:0 6px 24px #0002;width:min(92%,420px);padding:14px 18px;z-index:5}
 #toast button{background:var(--lime);color:var(--ink);padding:8px 12px;margin-left:10px}
+
+#near{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0;background:#e1f3ea;color:#075b45;border-color:#badacb;padding:12px;font-size:15px}
+#near svg{width:20px;height:20px}
+#near[aria-busy=true] svg{animation:spin 1.4s linear infinite}
+#nearby{animation:appear .24s var(--ease);margin-bottom:14px}
+#geoMessage{display:block;margin-bottom:8px;font-size:13px}
+#nearList{max-height:36dvh;overflow:auto}
+#nearList button{width:100%;display:block;background:white;color:var(--ink);text-align:left;font-size:14px;border:1px solid var(--line);margin:4px 0;padding:13px}
+#nearList button:first-child{background:#e8f9db;border-color:#b1d88d}
+#nearList span{float:right;color:var(--green);padding-left:6px}
+#nearList small{display:block;font-weight:450}
+#geoClose{background:none;color:var(--green);padding:10px;font-size:13px}
+#geoRetry{padding:10px 14px;font-size:13px}
 </style>
 <main><header><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#103b32"/><path d="M10 11v18m5-18v18m8-18v18m7-18v18" stroke="#c0fa80" stroke-width="2"/><path d="M19 11v18m7-18v18" stroke="#c0fa80"/><path d="M6 20h28" stroke="white" stroke-width="2"/></svg>Skener<small>Hrvatska · EUR</small></header>
 <nav aria-label="Način pretrage"><button id="scannerTab" aria-pressed="true">Skener</button><button id="productTab" aria-pressed="false">Pretraga</button><button id="bagTab" aria-pressed="false">Košarica<span id="bagCount">0</span></button></nav>
 <div id="scannerPage"><h1>Provjeri cijenu</h1>
 <section id="picker">
 <button id="selected" hidden></button>
+<button id="near" aria-controls="nearby" aria-expanded="false" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/></svg><span>Trgovine u blizini</span></button>
+<div id="nearby" hidden>
+<small id="geoMessage" role="status"></small><div id="nearList"></div>
+<button id="geoRetry">Pokušaj ponovno</button><button id="geoClose">Zatvori</button>
+<small>Lokacija se obrađuje samo na uređaju. Prikazane su poslovnice s poznatim koordinatama. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap suradnici</a> · <a href="./locations.json">Podaci ODbL</a></small>
+</div>
 <div id="searchBox"><label for="filter">Odaberi trgovinu</label>
 <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="filter" type="search" autocomplete="off" placeholder="Naziv trgovine, grad ili ulica" aria-controls="choices"></div>
 <small id="notice" role="status">Učitavam poslovnice…</small>
@@ -198,6 +217,7 @@ function stop(){
  scan.textContent='Pokreni skener';hint.textContent='Smjesti cijeli barkod u okvir'
 }
 async function camera(){
+ closeNearby()
  if(active)return stop()
  if(!saved)return editStore()
  if(!navigator.mediaDevices?.getUserMedia){hint.textContent='Za kameru otvori HTTPS poveznicu u Chromeu.';return}
@@ -391,12 +411,14 @@ function suggestions(){
  }
 }
 function editStore(){
+ closeNearby()
  if(active)stop()
  searchBox.hidden=false;filter.value='';suggestions()
  filter.focus();filter.scrollIntoView({block:'center'})
  if(!ready&&!loadingStores)loadStores()
 }
 function choose(o,refresh){
+ closeNearby()
  saved=key(o)
  try{localStorage.setItem('branch',saved)}catch{}
  searchBox.hidden=true;choices.replaceChildren()
@@ -405,6 +427,72 @@ function choose(o,refresh){
  if(refresh&&currentCode)lookup(currentCode)
  else if(!result.hidden)show()
 }
+
+const near=$('#near'),nearby=$('#nearby'),nearList=$('#nearList'),geoMessage=$('#geoMessage')
+let gpsRequest=0,locations
+function closeNearby(){
+ gpsRequest++
+ nearby.hidden=true;nearList.replaceChildren();geoMessage.textContent=''
+ near.setAttribute('aria-expanded','false');near.setAttribute('aria-busy','false')
+}
+function distanceMetres(lat,lon,[y,x]){
+ const rad=Math.PI/180
+ const h=Math.sin((y-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(y*rad)*Math.sin((x-lon)*rad/2)**2
+ return 12742000*Math.asin(Math.min(1,Math.sqrt(h)))
+}
+function closestStores(coords,stores,map){
+ const matches=[]
+ for(const o of stores){
+ const point=map[[o.chain,o.id,o.city,o.address].join('|')]
+ if(!point)continue
+ const distance=distanceMetres(coords.latitude,coords.longitude,point)
+ if(distance<=10000)matches.push({o,distance})
+ }
+ return matches.sort((a,b)=>a.distance-b.distance).slice(0,8)
+}
+async function locate(){
+ if(active)stop()
+ closeNearby()
+ const id=gpsRequest
+ nearby.hidden=false;near.setAttribute('aria-expanded','true');near.setAttribute('aria-busy','true')
+ $('#geoRetry').hidden=true
+ geoMessage.textContent='Tražim tvoju lokaciju… Dopusti pristup za prikaz najbližih trgovina.'
+ try{
+ if(!navigator.geolocation||!window.isSecureContext)throw {code:4}
+ const position=await new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,maximumAge:0,timeout:14000}))
+ if(id!==gpsRequest)return
+ if(!locations){
+ const res=await window.fetch('./locations.json')
+ if(!res.ok)throw Error('locations')
+ locations=await res.json()
+ }
+ if(id!==gpsRequest)return
+ const accuracy=Math.ceil(position.coords.accuracy)
+ const matches=closestStores(position.coords,shops,locations)
+ geoMessage.textContent=matches.length?
+ (accuracy>150?'Lokacija je neprecizna. ':'')+'Točnost oko '+accuracy+' m. Odaberi poslovnicu prema adresi.':
+ 'U krugu od 10 km nema prepoznatih poslovnica. Pokušaj ručno pretražiti trgovinu.'
+ for(const {o,distance} of matches){
+ const button=document.createElement('button')
+ shopButton(button,o)
+ const badge=document.createElement('span')
+ badge.textContent=distance<50?'< 50 m':distance<1000?Math.round(distance/10)*10+' m':(distance/1000).toFixed(1).replace('.',',')+' km'
+ button.prepend(badge)
+ button.onclick=()=>choose(o,true)
+ nearList.append(button)
+ }
+ }catch(e){
+ if(id!==gpsRequest)return
+ const errors={1:'Pristup lokaciji je odbijen. Dopusti ga u postavkama stranice ili odaberi trgovinu ručno.',2:'Lokacija nije dostupna. Provjeri je li uključena na uređaju.',3:'Određivanje lokacije traje predugo. Pokušaj ponovno.',4:'Za lokaciju otvori aplikaciju putem HTTPS-a u pregledniku koji podržava lokaciju.'}
+ geoMessage.textContent=errors[e.code]||'Ne mogu učitati lokacije poslovnica. Pokušaj ponovno ili odaberi trgovinu ručno.'
+ }finally{
+ if(id===gpsRequest){near.setAttribute('aria-busy','false');$('#geoRetry').hidden=false}
+ }
+}
+near.onclick=()=>nearby.hidden?locate():closeNearby()
+$('#geoRetry').onclick=locate
+$('#geoClose').onclick=closeNearby
+window.addEventListener('pagehide',closeNearby)
 let loadingStores=false
 async function loadStores(){
  loadingStores=true
@@ -412,7 +500,7 @@ async function loadStores(){
  const r=await fetch('/stores')
  if(!r.ok)throw Error()
  shops=(await r.json()).map(o=>({...o,search:clean(label(o))})).sort((a,b)=>a.search.localeCompare(b.search,'hr'))
- ready=true
+ ready=true;near.disabled=false
  if(!cityBox.hidden)suggestCities()
  const previous=shops.find(o=>key(o)===saved)
  if(previous&&!filter.value)choose(previous,false)
@@ -420,7 +508,7 @@ async function loadStores(){
  }catch{notice.textContent='Ne mogu učitati poslovnice. Dodirni polje za novi pokušaj.'}
  finally{loadingStores=false}
 }
-filter.oninput=suggestions
+filter.oninput=()=>{closeNearby();suggestions()}
 filter.onclick=()=>{if(!ready&&!loadingStores)loadStores()}
 filter.onkeydown=e=>{if(e.key==='ArrowDown')choices.firstElementChild?.focus();if(e.key==='Enter'&&choices.childElementCount===1)choices.firstElementChild.click()}
 selected.onclick=()=>searchBox.hidden?editStore():searchBox.hidden=true
@@ -473,6 +561,7 @@ $('#compare').onclick=()=>toggle($('#comparison').hidden)
 const catalog=$('#catalog'),term=$('#term'),products=$('#products'),sort=$('#sort'),more=$('#more'),feedback=$('#searchStatus')
 let productRequest=0,delay,shown=0,controller
 function switchPage(search){
+ closeNearby()
  $('#basket').hidden=true
  $('#bagTab').setAttribute('aria-pressed','false')
  $('#toast').hidden=true
@@ -596,6 +685,7 @@ $('#clearBag').onclick=()=>{
  bag.clear();persist();drawBag()
 }
 function openBag(){
+ closeNearby()
  if(active)stop()
  $('#toast').hidden=true
  closeCities()
