@@ -11,3 +11,7 @@ Za lokalnu izgradnju potrebni su Node.js 24, curl i bsdtar (na Windowsu tar.exe)
 Datoteka [locations.json](locations.json) nastala je povezivanjem adresa poslovnica s podacima © [OpenStreetMap suradnici](https://www.openstreetmap.org/copyright) za Hrvatsku iz [Geofabrik izvoda](https://download.geofabrik.de/europe/croatia.html) od 29. prosinca 2026. Baza koordinata dostupna je pod licencom [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Koordinate su približne i pokazuju adresu, ne nužno ulaz. Promjena adrese ili identifikatora zahtijeva ponovno povezivanje lokacije. Dnevno se osvježavaju cjenici, a baza koordinata je zasebna.
 
 Preglednik traži lokaciju na pritisak gumba. Skener računa udaljenosti na uređaju, bez slanja korisničkih koordinata poslužitelju. Trajno se pamti samo izbor poslovnice, kao i kod ručnog odabira.
+
+Koordinate su dopunjene usporedbom naziva lanca, grada i ulice s prodajnim mjestima na karti. Korišteni su i lokatori [Bakmaz](https://www.bakmaz.hr/prodajna-mjesta), [Plodine](https://www.plodine.hr/supermarketi), [Tommy](https://www.tommy.hr/prodavaonice), [Pivac](https://www.pivac.hr/hr/prodajna-mjesta) i [OpenHours za Novalju](https://hr.openhours.com/spots?loc=NOVALJA). Udaljenost je zračna. Nisu obuhvaćene sve lokacije.
+
+Za Novalis se koriste [službeni cjenici](https://novalis.hr/info-o-cijenama/) prodajnih mjesta Hiper prehrana i Novalis Expres za isti datum kao ostali cjenici. Ako za taj dan datoteka nije dostupna, ta se poslovnica preskače. Podaci iz cjenika ne potvrđuju raspoloživost artikla.

@@ -1,3 +1,4 @@
+import {addNovalis} from './novalis.mjs'
 import {DatabaseSync} from 'node:sqlite'
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
@@ -6,7 +7,8 @@ const {date,name}=JSON.parse(readFileSync('current.json'))
 const db=new DatabaseSync(name,{readOnly:true})
 const stores=db.prepare('select * from stores').all()
 const ids=new Map(stores.map((s,i)=>[s.chain+':'+s.id,i]))
-const dir='public/'+name
+const version=name+'-gps2'
+const dir='public/'+version
 mkdirSync(dir,{recursive:true})
 const pieces=Array.from({length:128},()=>[])
 let count=0
@@ -21,6 +23,7 @@ for(const row of db.prepare('select * from items').iterate()){
  pieces[Number(row.code)%128].push(JSON.stringify([row.code,row.title,offers]))
  count++
 }
+addNovalis(date,stores,pieces)
 if(!count||!stores.length||!pieces.every(p=>p.length))throw Error('Nepotpuni podaci')
 writeFileSync(dir+'/stores.json',JSON.stringify(stores))
 let size=0
@@ -30,7 +33,7 @@ for(const [i,piece] of pieces.entries()){
 }
 console.log({date,count,stores:stores.length,size})
 for(const file of ['locations.json','scanner.js','ZXING-LICENSE.txt','WASM-LICENSE.txt'])copyFileSync(file,'public/'+file)
-const html=readFileSync('index.html','utf8').replace("el.src='/scanner.js'","el.src='./scanner.js'").replace('<script>',()=>'<script>const priceRoot="./'+name+'/",priceDate="'+date+'";</script><script src="./static.js"></script><script>').replaceAll("await fetch('/","await staticFetch('/").replace('await fetch(url)','await staticFetch(url)')
+const html=readFileSync('index.html','utf8').replace("el.src='/scanner.js'","el.src='./scanner.js'").replace('<script>',()=>'<script>const priceRoot="./'+version+'/",priceDate="'+date+'";</script><script src="./static.js"></script><script>').replaceAll("await fetch('/","await staticFetch('/").replace('await fetch(url)','await staticFetch(url)')
 writeFileSync('public/index.html',html)
 copyFileSync('static.js','public/static.js')
 copyFileSync('catalog-worker.js','public/catalog-worker.js')
