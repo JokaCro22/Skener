@@ -1,0 +1,930 @@
+{
+ "tisak|900210|Zagreb|Vinogradska Cesta 24": [
+  45.815426,
+  15.953967
+ ],
+ "tisak|900350|Zagreb|Mažuranićev Trg 11": [
+  45.807491,
+  15.969431
+ ],
+ "tisak|900360|Zagreb|Savska 21": [
+  45.80508,
+  15.966248
+ ],
+ "tisak|900410|Zagreb|Trg Dr. Franje Tuđmana Bb": [
+  45.813053,
+  15.957133
+ ],
+ "tisak|900560|Zagreb|Tuškanova 23": [
+  45.811207,
+  15.997553
+ ],
+ "tisak|900570|Zagreb|Heinzelova 7": [
+  45.813541,
+  15.998654
+ ],
+ "tisak|900660|Zagreb|Krešićeva 32": [
+  45.814499,
+  16.019632
+ ],
+ "tisak|900720|Zagreb|Trg K. Krešimira 4": [
+  45.806751,
+  15.990951
+ ],
+ "tisak|900740|Zagreb|Kvaternikov Trg Bb": [
+  45.814911,
+  15.9971
+ ],
+ "tisak|900960|Zagreb|Ninska 10": [
+  45.825726,
+  16.108927
+ ],
+ "tisak|901550|Zagreb|Trnsko 29": [
+  45.77243,
+  15.965509
+ ],
+ "tisak|901600|Zagreb|Erlichova 5": [
+  45.775715,
+  15.982772
+ ],
+ "tisak|901760|Zagreb|Zahradnikova 19": [
+  45.764237,
+  15.987649
+ ],
+ "tisak|902190|Cavtat|Obala Dr.Ante Starčevića 4": [
+  42.581689,
+  18.216929
+ ],
+ "tisak|902230|Korčula|Porat 2": [
+  42.958862,
+  17.135175
+ ],
+ "tisak|902240|Blato|Ulica 1": [
+  42.939209,
+  16.789412
+ ],
+ "tisak|902250|Vela Luka|Obala 3": [
+  42.961418,
+  16.716211
+ ],
+ "tisak|902510|Bjelovar|Preradovićeva 8": [
+  45.89623,
+  16.841087
+ ],
+ "tisak|902530|Bjelovar|Trg Eugena Kvaternika 1": [
+  45.89875,
+  16.843378
+ ],
+ "tisak|902630|Bjelovar|Franjevačka 8": [
+  45.902809,
+  16.845942
+ ],
+ "tisak|902770|Križevci|Ivana Z. Dijankovečkog 3": [
+  46.024956,
+  16.545698
+ ],
+ "tisak|903360|Karlovac|Izidora Kršnjavog 33": [
+  45.484843,
+  15.555552
+ ],
+ "tisak|903420|Karlovac|Kvart Luščić, Niz 3": [
+  45.484923,
+  15.546273
+ ],
+ "tisak|903510|Duga Resa|Josipa Jeruzalema 2": [
+  45.450834,
+  15.499654
+ ],
+ "tisak|903690|Komiža|Riva 37": [
+  43.045029,
+  16.08941
+ ],
+ "tisak|904660|Imotski|Trg Dr.Franje Tuđmana 12": [
+  43.446563,
+  17.216228
+ ],
+ "tisak|904670|Imotski|Šet. Stjepana Radića 20": [
+  43.447613,
+  17.215103
+ ],
+ "tisak|904890|Našice|Pejačevićev Trg 12": [
+  45.49051,
+  18.09243
+ ],
+ "tisak|904910|Našice|Pejačevićev Trg 3": [
+  45.49052,
+  18.09402
+ ],
+ "tisak|904960|Našice|Bana Jelačića 23": [
+  45.48927,
+  18.09798
+ ],
+ "tisak|904970|Đurđenovac|Trg Bana Jelačića 16": [
+  45.54217,
+  18.05076
+ ],
+ "tisak|905020|Orahovica|K. Zvonimira 11": [
+  45.529652,
+  17.881926
+ ],
+ "tisak|905110|Nova Gradiška|Ljudevita Gaja 15": [
+  45.261542,
+  17.376289
+ ],
+ "tisak|905150|Nova Gradiška|Naselje Urije 17": [
+  45.256496,
+  17.384024
+ ],
+ "tisak|905200|Davor|J.J.Strosmayera 2": [
+  45.112001,
+  17.512722
+ ],
+ "tisak|905440|Osijek|Trg Slobode 1": [
+  45.559691,
+  18.678595
+ ],
+ "tisak|905490|Osijek|Alojzija Stepinca 17": [
+  45.560116,
+  18.685758
+ ],
+ "tisak|905730|Čepin|Kralja Tomislava 1": [
+  45.523525,
+  18.576869
+ ],
+ "tisak|905790|Belišće|Vijenac S.H. Gutmanna 13": [
+  45.685612,
+  18.408104
+ ],
+ "tisak|905870|Ploče|Vladimira Nazora 53": [
+  43.052816,
+  17.43653
+ ],
+ "tisak|906730|Rijeka|Fiorella La Guardia 24": [
+  45.330569,
+  14.434345
+ ],
+ "tisak|906920|Rijeka|Šetalište Xiii Divizije 110": [
+  45.314132,
+  14.473253
+ ],
+ "tisak|906980|Rijeka|Rade Šupića 1": [
+  45.326591,
+  14.448143
+ ],
+ "tisak|907030|Rijeka|Viktora Cara Emina 5": [
+  45.333117,
+  14.430849
+ ],
+ "tisak|907100|Rijeka|Prilaz Vladimira Gortana 6": [
+  45.325544,
+  14.464447
+ ],
+ "tisak|907180|Rijeka|Bože Vidasa 4": [
+  45.344117,
+  14.387597
+ ],
+ "tisak|907230|Lovran|Šetalište M.Tita 49": [
+  45.292418,
+  14.276473
+ ],
+ "tisak|907490|Sisak|Joispa Jurja Stossmayera 59": [
+  45.476273,
+  16.368118
+ ],
+ "tisak|907560|Sisak|A.I S. Radića 33": [
+  45.489006,
+  16.372809
+ ],
+ "tisak|907640|Petrinja|Strossmayerovo Šetalište 1": [
+  45.442139,
+  16.276123
+ ],
+ "tisak|907740|Slavonski Brod|Trg Pobjede 21": [
+  45.157084,
+  18.012809
+ ],
+ "tisak|907790|Slavonski Brod|Horvatova-Gundulićeva": [
+  45.154808,
+  18.020969
+ ],
+ "tisak|907800|Slavonski Brod|Štampareva-Strossmayerova Bb": [
+  45.153501,
+  18.023367
+ ],
+ "tisak|907870|Podvinje|Trg Svetog Antuna 4": [
+  45.190383,
+  18.028461
+ ],
+ "tisak|908000|Donji Andrijevci|Zagrebačka 2": [
+  45.187588,
+  18.296234
+ ],
+ "tisak|908030|Oriovac|Frankopanska 1": [
+  45.166025,
+  17.754919
+ ],
+ "tisak|908420|Split|Domovinskog Rata 62": [
+  43.518069,
+  16.447637
+ ],
+ "tisak|908670|Supetar|Veli Most 1": [
+  43.385515,
+  16.555357
+ ],
+ "tisak|908750|Trogir|Ulica Hrvatskih Mučenika Bb": [
+  43.517782,
+  16.250325
+ ],
+ "tisak|909060|Šibenik|Bana Josipa Jelačića 11": [
+  43.745019,
+  15.896606
+ ],
+ "tisak|909080|Zaton|Hrvatskih Branitelja 1": [
+  43.786962,
+  15.823188
+ ],
+ "tisak|909100|Vodice|Artina 1": [
+  43.759224,
+  15.778285
+ ],
+ "tisak|909290|Knin|4. Gardijske Brigade 4": [
+  44.042421,
+  16.197704
+ ],
+ "tisak|909640|Novigrad|Mlinska 21": [
+  45.315978,
+  13.562269
+ ],
+ "tisak|909970|Čakovec|Valenta Morandinija 30": [
+  46.388328,
+  16.437325
+ ],
+ "tisak|910170|Vinkovci|Trg K. Tomislava-A. Starčevića": [
+  45.299867,
+  18.802896
+ ],
+ "tisak|910220|Vinkovci|Ul.M. Antuna Reljkovića 1": [
+  45.289755,
+  18.805726
+ ],
+ "tisak|910280|Vinkovci|Trg Bana Šokčevića 2": [
+  45.288052,
+  18.804134
+ ],
+ "tisak|910430|Županja|Veliki Kraj 67": [
+  45.07254,
+  18.694574
+ ],
+ "tisak|910820|Zadar|Jurja Barakovića 6": [
+  44.11435,
+  15.228953
+ ],
+ "tisak|911140|Preko|Put Martinovih 2B": [
+  44.075503,
+  15.194182
+ ],
+ "tisak|911230|Benkovac|Ante Starčevića 1": [
+  44.033409,
+  15.611494
+ ],
+ "tisak|911290|Sukošan|Jadranska Magistrala 1": [
+  44.047263,
+  15.313572
+ ],
+ "tisak|911680|Beli Manastir|Školska 5": [
+  45.766285,
+  18.604601
+ ],
+ "tisak|911790|Darda|Svetog Ivana Krstitelja 93": [
+  45.625763,
+  18.686705
+ ],
+ "tisak|911810|Kneževi Vinogradi|Glavna 10": [
+  45.749757,
+  18.733192
+ ],
+ "tisak|911910|Vir|Ul Soldatica Xvi 4": [
+  44.292252,
+  15.120028
+ ],
+ "tisak|913090|Vukovar|Hr. Zrakoplovstva-K. Zvonimira": [
+  45.376612,
+  18.957854
+ ],
+ "tisak|913100|Vukovar|Ul.K. Alojzija Stepinca 1": [
+  45.352179,
+  19.000463
+ ],
+ "tisak|913770|Varaždinske Toplice|Trg Kralja Tomislava 19": [
+  46.208874,
+  16.420337
+ ],
+ "tisak|913950|Slatina|Trg Sv. Josipa 1": [
+  45.70206,
+  17.70153
+ ],
+ "tisak|913980|Slatina|Trg Ruđera Boškovića 1": [
+  45.704963,
+  17.700955
+ ],
+ "tisak|914100|Suhopolje|Trg Kralja Tomislava 5": [
+  45.802528,
+  17.494293
+ ],
+ "tisak|914140|Kutina|Trg K. Tomislava 1": [
+  45.481934,
+  16.778147
+ ],
+ "tisak|914260|Pakrac|Bolnička 2": [
+  45.430625,
+  17.189781
+ ],
+ "tisak|914340|Garešnica|V. Nazora 1": [
+  45.574412,
+  16.940568
+ ],
+ "tisak|914910|Koprivnica|A. Starčevića 31": [
+  46.166317,
+  16.822897
+ ],
+ "tisak|914930|Đurđevac|Trg Svetog Jurja 2": [
+  46.041367,
+  17.068197
+ ],
+ "tisak|915040|Koprivnica|Križevačka 31": [
+  46.159678,
+  16.820376
+ ],
+ "tisak|915100|Crikvenica|Trg Stjepana Radića 1": [
+  45.173364,
+  14.691233
+ ],
+ "tisak|915250|Ogulin|Ulica Bernadina Frankopana 2": [
+  45.266491,
+  15.225218
+ ],
+ "tisak|915260|Gospić|Smiljanska Bb": [
+  44.548828,
+  15.368598
+ ],
+ "tisak|915410|Delnice|Supilova 24": [
+  45.394655,
+  14.80008
+ ],
+ "tisak|916170|Krk|Trg Bana Jelačića Bb": [
+  45.026131,
+  14.573119
+ ],
+ "tisak|916190|Omišalj|Kačina 2": [
+  45.210809,
+  14.555589
+ ],
+ "tisak|916210|Krk|Obala 27": [
+  45.021709,
+  14.628165
+ ],
+ "tisak|916220|Baška|Zvonimirova 114": [
+  44.969764,
+  14.754275
+ ],
+ "tisak|916300|Mali Lošinj|Trg Republike Hrvatske 2": [
+  44.531944,
+  14.469127
+ ],
+ "tisak|916320|Cres|Ulica Sv Ćirila I Metoda 25": [
+  44.958841,
+  14.409687
+ ],
+ "tisak|916430|Mali Lošinj|Vladimira Gortana 14": [
+  44.533414,
+  14.468397
+ ],
+ "tisak|916460|Labin|Zelenice 7": [
+  45.091109,
+  14.123582
+ ],
+ "tisak|916500|Labin|Prilaz Kikova 1": [
+  45.099629,
+  14.117105
+ ],
+ "tisak|916690|Pula|Narodni Trg 9": [
+  44.867359,
+  13.849204
+ ],
+ "tisak|916990|Žminj|9. Rujna 1": [
+  45.143907,
+  13.909891
+ ],
+ "tisak|917150|Mlini|Gornja Čibača 8": [
+  42.63064,
+  18.165277
+ ],
+ "tisak|917310|Šibenik|Stjepana Radića 56": [
+  43.727712,
+  15.90391
+ ],
+ "tisak|917480|Đakovo|Ulica Kralja Tomislava 1": [
+  45.309989,
+  18.410218
+ ],
+ "tisak|918380|Sibinj|Trg Kralja Tomislava 14": [
+  45.190423,
+  17.909557
+ ],
+ "tisak|918560|Krk|Šetalište Sv. Bernarda 10": [
+  45.023996,
+  14.570447
+ ],
+ "tisak|918650|Koprivnica|Ivana Česmičkog 26": [
+  46.171545,
+  16.819421
+ ],
+ "tisak|918710|Koprivnica|Starogradska 49": [
+  46.154242,
+  16.824207
+ ],
+ "tisak|918830|Varaždin|Miroslava Krleže 1": [
+  46.297985,
+  16.338074
+ ],
+ "tisak|919020|Novi Vinodolski|Korzo Hrv. Branit. 46": [
+  45.126955,
+  14.791019
+ ],
+ "tisak|919190|Čazma|Kralja Tomislava 5": [
+  45.748196,
+  16.61458
+ ],
+ "tisak|919310|Bedekovčina|Trg Stjepana Radića 9": [
+  46.042324,
+  15.99606
+ ],
+ "tisak|919410|Donja Stubica|Toplička 5": [
+  45.980587,
+  15.968356
+ ],
+ "tisak|919500|Dugo Selo|Zagrebačka 3": [
+  45.80572,
+  16.232525
+ ],
+ "tisak|919530|Ivanić-Grad|Trg Vladimira Nazora 3": [
+  45.70459,
+  16.393978
+ ],
+ "tisak|919540|Ivanić-Grad|Kralj Tomislava 38": [
+  45.704567,
+  16.389486
+ ],
+ "tisak|919640|Sveti Ivan Zelina|Trg Ante Starčevića 10": [
+  45.959877,
+  16.243345
+ ],
+ "tisak|919650|Velika Gorica|Trg Kralja Tomislava Bb": [
+  45.714203,
+  16.075085
+ ],
+ "tisak|919670|Velika Gorica|Trg Kralja P. Krešimira Iv 1": [
+  45.711704,
+  16.077427
+ ],
+ "tisak|919790|Samobor|Blajburških Žrtava 1945. 1": [
+  45.811916,
+  15.712114
+ ],
+ "tisak|919940|Zagreb|Ilica 251": [
+  45.815147,
+  15.933265
+ ],
+ "tisak|919980|Zagreb|Bračunova 2": [
+  45.815636,
+  15.934094
+ ],
+ "tisak|920280|Zagreb|Grgura Ninskog Bb": [
+  45.8037,
+  15.977479
+ ],
+ "tisak|920290|Zagreb|Grgura Ninskog Bb": [
+  45.803719,
+  15.977419
+ ],
+ "tisak|920530|Vinkovci|Ulica Kralja Zvonimira 54": [
+  45.293974,
+  18.808273
+ ],
+ "tisak|920540|Zabok|Bračak Bb": [
+  46.017776,
+  15.938932
+ ],
+ "tisak|920720|Vukovar|Županijska 54": [
+  45.358134,
+  18.995045
+ ],
+ "tisak|920830|Đakovo|Ulica Ante Starčevića 1": [
+  45.311108,
+  18.410474
+ ],
+ "tisak|921020|Vinkovci|Ohridska 1": [
+  45.296953,
+  18.800965
+ ],
+ "tisak|921180|Sračinec|Trg Sv. Mihaela 1": [
+  46.332486,
+  16.271865
+ ],
+ "tisak|921210|Trnovec Bartolovečki|Bartolovečka 55": [
+  46.292057,
+  16.404734
+ ],
+ "tisak|921270|Slavonski Brod|Naselje A. Hebranga 4": [
+  45.156863,
+  18.03098
+ ],
+ "tisak|921470|Dubrovnik|Iva Vojnovića 31": [
+  42.649455,
+  18.083282
+ ],
+ "tisak|921750|Hvar|Trg Svetog Stjepana Bb": [
+  43.172407,
+  16.442436
+ ],
+ "tisak|921880|Pitomača|Trg Kralja Tomislava 3": [
+  45.952206,
+  17.233175
+ ],
+ "tisak|921930|Gospić|Ulica 118 Brigade Hrvatske Vojske": [
+  44.543479,
+  15.378285
+ ],
+ "tisak|922590|Jastrebarsko|Dr. Franje Tuđmana 108": [
+  45.664867,
+  15.643764
+ ],
+ "tisak|922710|Zadar|Murvička 1": [
+  44.110945,
+  15.23789
+ ],
+ "tisak|922790|Vinkovci|Duga Ulica 26": [
+  45.288617,
+  18.800194
+ ],
+ "tisak|922970|Požega|Osiječka 107": [
+  45.34437,
+  17.70018
+ ],
+ "tisak|923190|Zagreb|Ivanićgradska 59": [
+  45.806408,
+  16.019196
+ ],
+ "tisak|923300|Zaprešić|Industrijska 1": [
+  45.862564,
+  15.787174
+ ],
+ "tisak|923460|Kutina|Kneza Lj. Posavskog 32": [
+  45.476078,
+  16.77801
+ ],
+ "tisak|923530|Donja Bistra|Jablanovec, Zaprešićka 2": [
+  45.872486,
+  15.827227
+ ],
+ "tisak|923610|Dubrovnik|Obala Stjepana Radića 37A": [
+  42.656576,
+  18.087769
+ ],
+ "tisak|923690|Podstrana|Strožanačka Cesta 7": [
+  43.50185,
+  16.534572
+ ],
+ "tisak|923810|Osijek|Ive Tijardovića 4": [
+  45.555949,
+  18.71994
+ ],
+ "tisak|924270|Zadar|Akcija Maslinica 1": [
+  44.117176,
+  15.270636
+ ],
+ "tisak|924340|Slavonski Brod|Osječka 284": [
+  45.174584,
+  18.054507
+ ],
+ "tisak|924380|Osijek|Svilajska 31 A, Portanova": [
+  45.555077,
+  18.637028
+ ],
+ "tisak|924410|Metković|Sportska 6": [
+  43.051798,
+  17.645915
+ ],
+ "tisak|924490|Dubrovnik|Šetalište Kralja Zvonimira 11": [
+  42.655859,
+  18.072233
+ ],
+ "tisak|924590|Vela Luka|Obala 2": [
+  42.962679,
+  16.717442
+ ],
+ "tisak|924770|Split|Bruna Bušića 6": [
+  43.5076,
+  16.465
+ ],
+ "tisak|924850|Split|Valpovačka 3": [
+  43.5137,
+  16.454766
+ ],
+ "tisak|924900|Split|Obala Hrv.Nar. Preporoda 12": [
+  43.507883,
+  16.438508
+ ],
+ "tisak|924930|Split|Zrinjsko-Frankopanska 20": [
+  43.516112,
+  16.435262
+ ],
+ "tisak|924990|Split|Gundulićeva 29": [
+  43.5142,
+  16.4406
+ ],
+ "tisak|925150|Split|Zrinjsko-Frankopanska 1": [
+  43.511897,
+  16.4359
+ ],
+ "tisak|925190|Split|19 Ul. Domovinskog Rata": [
+  43.513763,
+  16.443056
+ ],
+ "tisak|925420|Sinj|Put Petrovaca 6": [
+  43.701197,
+  16.63645
+ ],
+ "tisak|925620|Omiš|Mosorska 2": [
+  43.446519,
+  16.689262
+ ],
+ "tisak|925640|Baška Voda|Kralja Petra Krešimira Iv Bb": [
+  43.355159,
+  16.949297
+ ],
+ "tisak|925670|Bol|Trg 8": [
+  43.261757,
+  16.656782
+ ],
+ "tisak|925740|Supetar|Ulica Hrv. Velikana 3": [
+  43.384998,
+  16.556677
+ ],
+ "tisak|925780|Milna|Riva Bb": [
+  43.326295,
+  16.449091
+ ],
+ "tisak|925880|Hvar|Riva 31": [
+  43.170254,
+  16.44133
+ ],
+ "tisak|925910|Stari Grad|Obala Dr.Franje Tuđmana 2": [
+  43.184495,
+  16.599292
+ ],
+ "tisak|925930|Jelsa|Jelsa Ulaz 4": [
+  43.162082,
+  16.691011
+ ],
+ "tisak|926080|Šibenik|Ante Starčevića 4": [
+  43.733154,
+  15.895403
+ ],
+ "tisak|926110|Šibenik|Bana Josipa Jelačića 2": [
+  43.739232,
+  15.899194
+ ],
+ "tisak|926160|Rogoznica|Ante Starčevića 1": [
+  43.531853,
+  15.967785
+ ],
+ "tisak|926190|Vodice|Herfordska 26": [
+  43.758431,
+  15.776492
+ ],
+ "tisak|926270|Knin|Trg A. Starčevića 1": [
+  44.03719,
+  16.197432
+ ],
+ "tisak|926290|Drniš|Kralja Tomislava 3": [
+  43.860196,
+  16.154714
+ ],
+ "tisak|926420|Zadar|Stjepana Radića 7": [
+  44.117023,
+  15.232321
+ ],
+ "tisak|926610|Osijek|Bartola Kašića 70": [
+  45.55336,
+  18.679687
+ ],
+ "tisak|926740|Benkovac|Trg Dr. Franje Tuđmana 1": [
+  44.032278,
+  15.61425
+ ],
+ "tisak|926770|Rovinj|Carrera 69": [
+  45.081002,
+  13.638082
+ ],
+ "tisak|926870|Velika Gorica|Trg Maršala Tita 13": [
+  45.712964,
+  16.06711
+ ],
+ "tisak|926880|Velika Gorica|Trg K.P.Krešomira Iv": [
+  45.711257,
+  16.076802
+ ],
+ "tisak|927040|Pula|Valturska 75": [
+  44.875824,
+  13.865852
+ ],
+ "tisak|927150|Šibenik|V. Škorpika 24, Tc Dalmare": [
+  43.712204,
+  15.912994
+ ],
+ "tisak|927210|Zagreb|Maksimirska-Svetice Bb": [
+  45.818622,
+  16.01321
+ ],
+ "tisak|927810|Marija Bistrica|Nova Cesta 1": [
+  46.00389,
+  16.118532
+ ],
+ "tisak|927870|Velika Gorica|Zagrebačka Cesta 19": [
+  45.715425,
+  16.071843
+ ],
+ "tisak|927880|Umag|Novigradska Bb": [
+  45.423359,
+  13.527187
+ ],
+ "tisak|927910|Fažana|Vradimira Gortana Bb": [
+  44.925859,
+  13.804729
+ ],
+ "tisak|928380|Pula|Giardini Bb": [
+  44.868883,
+  13.848182
+ ],
+ "tisak|928440|Pula|Santorieva Bb": [
+  44.866825,
+  13.858234
+ ],
+ "tisak|928460|Pula|Giardini Bb": [
+  44.86962,
+  13.848355
+ ],
+ "tisak|928680|Ivankovo|Bošnjaci Bb": [
+  45.288589,
+  18.68434
+ ],
+ "tisak|928750|Split|Spinčićeva 51": [
+  43.503727,
+  16.457977
+ ],
+ "tisak|928780|Vukovar|J.J.Strossmayera 1": [
+  45.351611,
+  19.002118
+ ],
+ "tisak|928790|Koprivnica|Ulica Željka Selingera 2": [
+  46.162407,
+  16.837876
+ ],
+ "tisak|928830|Zadar|A.Starčevića": [
+  44.10797,
+  15.243905
+ ],
+ "tisak|928920|Trogir|Plano, Ulica Kneza Trpimira": [
+  43.533331,
+  16.280113
+ ],
+ "tisak|928960|Čakovec|Šenkovec, M.Tita 19": [
+  46.403314,
+  16.421425
+ ],
+ "tisak|929100|Malinska|Dubašljanska 76": [
+  45.122706,
+  14.526749
+ ],
+ "tisak|929170|Split|Matoševa 10": [
+  43.529273,
+  16.4895
+ ],
+ "tisak|929210|Kastav|Juričići 61": [
+  45.368581,
+  14.351201
+ ],
+ "tisak|929220|Pregrada|Trg Gospe Kunagorske 4": [
+  46.164447,
+  15.750568
+ ],
+ "tisak|929280|Slavonski Brod|S.Pl.Horvata 38": [
+  45.154534,
+  18.023729
+ ],
+ "tisak|929510|Šibenik|Ante Starčevića 6": [
+  43.733013,
+  15.89577
+ ],
+ "tisak|929600|Virovitica|Trg Franje Tuđmana 2": [
+  45.832774,
+  17.387405
+ ],
+ "tisak|929680|Otok|Trg Kralja Tomislava 2": [
+  45.147268,
+  18.882984
+ ],
+ "tisak|929710|Šibenik|Stjepana Radića - Frana Bb": [
+  43.725479,
+  15.905478
+ ],
+ "tisak|929720|Varaždin|Ivana Meštrovića 1": [
+  46.303081,
+  16.328618
+ ],
+ "tisak|929780|Karlovac|Trg Hrvatskih Branitelja 4": [
+  45.489223,
+  15.547488
+ ],
+ "tisak|929810|Poreč|Mate Vlašića 46": [
+  45.230557,
+  13.62074
+ ],
+ "tisak|929920|Čakovec|Stjepana Radića Bb": [
+  46.388772,
+  16.444957
+ ],
+ "tisak|930020|Osijek|Svilajska 31A": [
+  45.55504,
+  18.638926
+ ],
+ "tisak|930130|Novigrad|Charlotte Grisi 1": [
+  45.318172,
+  13.567633
+ ],
+ "tisak|930150|Tribunj|Ribarska Ulica 14A": [
+  43.75731,
+  15.74309
+ ],
+ "tisak|930350|Zagreb|Planinska 2F": [
+  45.80902,
+  16.013725
+ ],
+ "tisak|930420|Vukovar|Strossmayerova 16": [
+  45.353037,
+  19.001564
+ ],
+ "tisak|930490|Vodice|Obala Vladimira Nazora Bb": [
+  43.755656,
+  15.774291
+ ],
+ "tisak|930610|Bakar|Kukuljanovo 362": [
+  45.334442,
+  14.50793
+ ],
+ "tisak|930620|Varaždin|Ulica Grada Lipika 15, Donji Kneginec": [
+  46.26503,
+  16.37511
+ ],
+ "tisak|930670|Vodice|Put Gaćeleza 1D": [
+  43.7672,
+  15.77333
+ ],
+ "tisak|930770|Pula|Pula, Stoja 14A": [
+  44.86046,
+  13.82523
+ ],
+ "tisak|930780|Osijek|Kneza Trpimira Bb": [
+  45.47703,
+  18.691397
+ ],
+ "tisak|930790|Bjelovar|A.Mihanovića 4A": [
+  45.90152,
+  16.847155
+ ],
+ "tisak|930810|Ivanec|Ulica Ivana Gundulića 16": [
+  46.229511,
+  16.129973
+ ],
+ "tisak|930820|Petrinja|Vinogradi Iv Bb": [
+  45.435211,
+  16.258826
+ ],
+ "tisak|930850|Sisak|Zagrebačka Ulica 49": [
+  45.49648,
+  16.359134
+ ],
+ "tisak|930860|Vrbovec|Zagrebačka 115": [
+  45.88082,
+  16.39827
+ ],
+ "tisak|930890|Velika Gorica|Marina Getaldića 1": [
+  45.711717,
+  16.059124
+ ],
+ "tisak|930940|Zagreb|Dubrava 240": [
+  45.827916,
+  16.077924
+ ]
+}

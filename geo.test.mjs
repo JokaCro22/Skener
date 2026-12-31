@@ -33,3 +33,7 @@ assert.equal(pins([point]).size,1)
 assert.equal(pins([point,[45.3401,17.68]]).size,0)
 assert.equal(pins([Object.assign([...point],{number:'21'})]).size,0)
 assert.equal(pins([Object.assign([...point],{ref:'T1011'})]).size,0)
+const cached={[key(first)]:point}
+assert.equal(resolveStores({stores:[first],cached}).report.located,1)
+assert.equal(resolveStores({stores:[moved],cached}).report.located,0)
+assert.equal(resolveStores({stores:[next],cached}).report.located,0)

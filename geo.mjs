@@ -197,6 +197,7 @@ async function previous(){
  return JSON.parse(await get(base+folder+'/stores.json'))
 }
 export async function refresh(stores,date,dir){
+ const cached=JSON.parse(readFileSync(new URL('./tisak-gps.json',import.meta.url)))
  const seed=JSON.parse(readFileSync('locations.json'))
  const shops=[],places=new Map(),sites=new Map(),short=new Map(),status={}
  const chains=['inovine','ribola','trgocentar','lidl','tisak','kaufland','konzum','trgovina-krk','ntl','boso','bakmaz','tommy','pivac','plodine']
@@ -230,13 +231,13 @@ export async function refresh(stores,date,dir){
  status.directory=extra.size
  status.studenac=listed.size
  const poi=points?studenacPoints(stores,places,shops,listed,{...backup,...seed}):new Map()
- const {out,report}=resolveStores({stores,date,poi,extra,seed,old,sites,short,backup,points,status,places})
+ const {out,report}=resolveStores({stores,date,cached,poi,extra,seed,old,sites,short,backup,points,status,places})
  console.log('GPS',report.located,report.counts,status,'Nove poslovnice',report.newStores?.length)
  writeFileSync(dir+'/locations.json',JSON.stringify(out))
  writeFileSync(dir+'/coverage.json',JSON.stringify(report))
  return report
 }
-export function resolveStores({stores,date,poi=new Map(),extra=new Map(),seed={},old,sites=new Map(),short=new Map(),backup={},points,status,places=new Map()}){
+export function resolveStores({stores,date,cached={},poi=new Map(),extra=new Map(),seed={},old,sites=new Map(),short=new Map(),backup={},points,status,places=new Map()}){
  const anchors=new Map()
  for(const [k,p] of Object.entries(seed)){
   const c=city(k.split('|')[2])
@@ -269,7 +270,7 @@ export function resolveStores({stores,date,poi=new Map(),extra=new Map(),seed={}
   const point=points?.get(addr('',o.city,o.address))
   const c=city(o.city)
   const centers=places.get(c)||(anchors.get(c)?.length>=3?anchors.get(c):[])
-  const sources={seed:seed[k],official,previous:backup[k],osm:point,directory:extra.get(a+"|"+o.id),poi:poi.get(k)}
+  const sources={seed:seed[k],official,previous:backup[k],osm:point,cached:cached[k],directory:extra.get(a+"|"+o.id),poi:poi.get(k)}
   for(const [source,p] of Object.entries(sources)){
    if(!valid(p))continue
    if(source!=='seed'&&centers.length&&centers.every(q=>metres(q,p)>20000))continue
