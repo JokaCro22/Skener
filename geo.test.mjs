@@ -21,3 +21,15 @@ const places=new Map([['pozega',[[45.34,17.68]]]])
 assert.equal(resolveStores({stores:[next],places,backup:{[key(next)]:[45.79,16.3]}}).report.located,0)
 places.get('pozega').push([45.79,16.3])
 assert.equal(resolveStores({stores:[next],places,backup:{[key(next)]:[45.79,16.3]}}).report.located,1)
+import {directory,studenacPoints} from './geo.mjs'
+const csv='id,chain_code,code,type,address,city,zipcode,lat,lon,phone\n4,a,2,shop,"Petra 14",Požega,,45.34,17.68,'
+assert.equal(resolveStores({stores:[next],extra:directory(csv)}).report.located,1)
+assert.equal(resolveStores({stores:[{...next,id:'3'}],extra:directory(csv)}).report.located,0)
+const duplicate=new Map([...sites,['a|pozega|petra 12',point]])
+assert.equal(resolveStores({stores:[first,next],sites:duplicate}).report.located,0)
+const branch={chain:'studenac',city:'Kutina',address:'Kolodvorska ulica 19',id:'1010'}
+const pins=shops=>studenacPoints([branch],new Map([['kutina',[point]]]),shops,new Set(['1010||kutina|kolodvorska 19']),{})
+assert.equal(pins([point]).size,1)
+assert.equal(pins([point,[45.3401,17.68]]).size,0)
+assert.equal(pins([Object.assign([...point],{number:'21'})]).size,0)
+assert.equal(pins([Object.assign([...point],{ref:'T1011'})]).size,0)

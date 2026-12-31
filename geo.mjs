@@ -28,9 +28,56 @@ function add(map,k,p){
  if(!map.has(k))map.set(k,p)
  else if(map.get(k)&&metres(map.get(k),p)>80)map.set(k,null)
 }
-async function retailers(chain,put){
+async function retailers(chain,put,pending){
  const split=(a,p,id)=>{let parts=a.split(',');if(parts.length>=2)put(parts.at(-1),parts[0],p,id)}
  switch(chain){
+ case 'inovine':
+ case 'ribola':{
+  const host=chain==='inovine'?'www.inovine.hr':'ribola.hr'
+  for(const o of JSON.parse(await get('https://'+host+'/wp-admin/admin-ajax.php?action=asl_load_stores'))){
+   const town=chain==='ribola'?o.city.replace(/^K\.\s*/i,'Kaštel '):o.city
+   put(town,o.street,o,o.title.match(/\b\d{3,4}\b/)?.[0])
+  }
+  break
+ }
+ case 'trgocentar':{
+  const html=(await get('https://trgocentar.com/prodajna-mjesta/')).replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>')
+  for(const [,raw,lat,lng] of html.matchAll(/"address":("(?:\\.|[^"\\])*"),"latitude":"([\d.]+)","longitude":"([\d.]+)"/g)){
+   const lines=JSON.parse(raw).split('</p>').map(s=>s.replace(/<[^>]*>/g,'').trim())
+   const id=lines[0].match(/BR\.\s*(\d+)/i)?.[1]
+   if(id&&lines[1]&&lat.split('.')[1]?.length>=4&&lng.split('.')[1]?.length>=4)split(lines[1],{lat,lng},'P'+id.padStart(3,'0'))
+  }
+  break
+ }
+ case 'lidl':{
+  const root='/s/hr-HR/trazilica-trgovina/'
+  const load=async path=>JSON.parse(await get('https://www.lidl.hr'+path+'_payload.json'))
+  if(!pending.length)break
+  const wanted=pending.sort((a,b)=>Number(b.id)-Number(a.id)).map(o=>clean(o.city))
+  const rank=path=>wanted.indexOf(clean(path.slice(root.length).split('/')[0]))
+  const data=await load(root)
+  const paths=data.filter(x=>typeof x==='string'&&x.startsWith(root)&&rank(x)>=0)
+  for(const path of [...new Set(paths)].sort((a,b)=>rank(a)-rank(b)).slice(0,12)){
+   const records=await load(path)
+   for(const shop of records.filter(x=>x?.objectNumber&&x.address)){
+    const a=records[shop.address]
+    if(a?.latitude&&a.longitude)put(records[a.city],records[a.streetName]+' '+records[a.streetNumber],{lat:records[a.latitude],lng:records[a.longitude]},String(Number(records[shop.objectNumber].slice(2))))
+   }
+  }
+  break
+ }
+ case 'kaufland':
+  for(const o of JSON.parse(await get('https://www.kaufland.hr/.klstorefinder.json')))
+   put(o.t.replace(/^Zagreb Lučko$/,"Lučko"),o.sn,o,o.n.replace(/^HR/,''))
+  break
+ case 'tisak':{
+  const filters=encodeURIComponent(JSON.stringify({authToken:'tisak',services:[],storeTypes:['1','2']}))
+  for(const o of JSON.parse(await get('https://lokator.tisak.hr/Services/Stores.json?searchObject='+filters))){
+   const [street,town]=o.address.split(/<br\s*\/?>/i)
+   put(town,street,o,o.code)
+  }
+  break
+ }
  case 'konzum':
   for(const o of JSON.parse(await get('https://trgovine.konzum.hr/api/locations/')).locations)
    split(o.address,o.coordinates,o.id)
@@ -71,7 +118,46 @@ async function retailers(chain,put){
  }
  }
 }
-async function osm(wanted,places){
+export function studenacPoints(stores,places,shops,listed,known){
+ const local=new Map(),claimed=[]
+ for(const o of stores.filter(o=>o.chain==='studenac')){
+  const c=city(o.city)
+  if(!local.has(c))local.set(c,[])
+  local.get(c).push(o)
+  if(known[key(o)])claimed.push(known[key(o)])
+ }
+ const result=new Map(),candidates=new Map()
+ for(const [c,branches] of local){
+  const centers=places.get(c)
+  if(branches.length!==1||centers?.length!==1)continue
+  const o=branches[0]
+  if(known[key(o)]||!listed.has(studenacKey(o)))continue
+  const choices=shops.filter(p=>metres(p,centers[0])<700)
+  if(choices.length!==1)continue
+  const p=choices[0]
+  if(claimed.some(q=>metres(q,p)<120))continue
+  if(p.town&&city(p.town)!==c)continue
+  if(p.number&&words(o.address).at(-1)!==street(p.number))continue
+  if(p.street&&street(p.street)!==street(o.address).replace(/\s+\d+[a-z]?$/,''))continue
+  if(p.ref&&Number(p.ref.replace(/\D/g,''))!==Number(o.id.replace(/\D/g,'')))continue
+  if(candidates.has(p))candidates.set(p,null)
+  else candidates.set(p,key(o))
+ }
+ for(const [p,k] of candidates)if(k)result.set(k,p.slice(0,2))
+ return result
+}
+const studenacKey=o=>Number(o.id.replace(/\D/g,''))+'|'+addr('',o.city,o.address)
+async function studenacList(){
+ const html=await get('https://www.studenac.hr/trgovine')
+ const listed=new Set()
+ for(const card of html.split('<h3 class="card__title">').slice(1)){
+  const id=card.match(/\/trgovine\/\d+\/t(\d+)-/i)?.[1]
+  const [address,city]=card.split('<')[0].split(',')
+  if(id&&city)listed.add(studenacKey({id,city,address}))
+ }
+ return listed
+}
+async function osm(wanted,places,shops){
  const map=new Map()
  if(process.env.GITHUB_ACTIONS){
   const python='.geo-env/bin/python'
@@ -82,7 +168,8 @@ async function osm(wanted,places){
  }
  if(!existsSync('points.ndjson'))throw Error('Nema lokalnog izvoda')
  for await(const line of createInterface({input:createReadStream('points.ndjson')})){
-  const [y,x,kind,,name,,c,s,n]=JSON.parse(line)
+  const [y,x,kind,shop,name,brand,c,s,n,ref]=JSON.parse(line)
+  if(shop&&/^studenac\b/i.test(brand||name))shops.push(Object.assign([y,x],{town:c,street:s,number:n,ref}))
   if(name&&['city','town','village','hamlet'].includes(kind)){
    const k=city(name)
    if(!places.has(k))places.set(k,[])
@@ -94,6 +181,16 @@ async function osm(wanted,places){
  }
  return map
 }
+export function directory(csv){
+ const points=new Map()
+ for(const line of csv.split(/\r?\n/).slice(1)){
+  const fields=line.match(/(?:"(?:[^"]|"")*"|[^,]*)(?:,|$)/g)
+  if(!fields)continue
+  const [,chain,id,,a,c,,y,x]=fields.map(v=>v.replace(/,$/,'').replace(/^"|"$/g,'').replaceAll('""','"'))
+  if(a&&c&&id)add(points,addr(chain,c,a)+'|'+id,[+y,+x])
+ }
+ return points
+}
 const base='https://jokacro22.github.io/Skener/'
 async function previous(){
  const folder=(await get(base)).match(/priceRoot="\.\/([\w.-]+)\/"/)[1]
@@ -101,11 +198,14 @@ async function previous(){
 }
 export async function refresh(stores,date,dir){
  const seed=JSON.parse(readFileSync('locations.json'))
- const places=new Map(),sites=new Map(),short=new Map(),status={}
- const chains=['konzum','trgovina-krk','ntl','boso','bakmaz','tommy','pivac','plodine']
- const [old,backup,points]=await Promise.all([
+ const shops=[],places=new Map(),sites=new Map(),short=new Map(),status={}
+ const chains=['inovine','ribola','trgocentar','lidl','tisak','kaufland','konzum','trgovina-krk','ntl','boso','bakmaz','tommy','pivac','plodine']
+ const extra=await get('https://raw.githubusercontent.com/senko/cijene-api/main/enrichment/stores.csv').then(directory).catch(()=>new Map())
+ const [old,backup,points,listed]=await Promise.all([
   previous().catch(()=>null),get(base+'locations.json').then(JSON.parse).catch(()=>({})),
-  osm(new Set(stores.map(o=>addr('',o.city,o.address))),places).catch(e=>{console.warn('OSM',e.message.slice(0,180));return null}),
+  osm(new Set(stores.map(o=>addr('',o.city,o.address))),places,shops).catch(e=>{console.warn('OSM',e.message.slice(0,180));return null}),
+
+  studenacList().catch(()=>new Set()),
   ...chains.map(async chain=>{
    let count=0
    try{
@@ -122,18 +222,21 @@ export async function refresh(stores,date,dir){
       add(short.get(sk),a,xy)
      }
      if(id)add(sites,k+'|'+id,xy)
-    })
+    },stores.filter(o=>o.chain===chain&&!seed[key(o)]&&!extra.get(addr(chain,o.city,o.address)+'|'+o.id)))
    }catch(e){console.warn(chain,e.message.slice(0,130))}
    status[chain]=count
   })
  ])
- const {out,report}=resolveStores({stores,date,seed,old,sites,short,backup,points,status,places})
+ status.directory=extra.size
+ status.studenac=listed.size
+ const poi=points?studenacPoints(stores,places,shops,listed,{...backup,...seed}):new Map()
+ const {out,report}=resolveStores({stores,date,poi,extra,seed,old,sites,short,backup,points,status,places})
  console.log('GPS',report.located,report.counts,status,'Nove poslovnice',report.newStores?.length)
  writeFileSync(dir+'/locations.json',JSON.stringify(out))
  writeFileSync(dir+'/coverage.json',JSON.stringify(report))
  return report
 }
-export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new Map(),backup={},points,status,places=new Map()}){
+export function resolveStores({stores,date,poi=new Map(),extra=new Map(),seed={},old,sites=new Map(),short=new Map(),backup={},points,status,places=new Map()}){
  const anchors=new Map()
  for(const [k,p] of Object.entries(seed)){
   const c=city(k.split('|')[2])
@@ -141,7 +244,7 @@ export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new
   anchors.get(c).push(p)
  }
  const known=new Set(old?.map(o=>o.chain+'|'+o.id))
- const out={},added=[],counts={},keys=new Set(stores.map(key))
+ const origins=new Map(),out={},added=[],counts={},keys=new Set(stores.map(key))
  const unique=new Map(),shortCounts=new Map()
  for(const o of stores){
   const k=addr(o.chain,o.city,o.address)
@@ -151,7 +254,12 @@ export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new
  }
  for(const o of stores){
   const k=key(o),a=addr(o.chain,o.city,o.address)
-  const exact=sites.get(a+'|'+o.id)
+  const [line,locality]=o.address.split(',')
+  const village=street(line).replace(/\s+(?:\d+[a-z]?|bb)$/,'')
+  const alternate=locality&&(sites.get(addr(o.chain,locality,line)+'|'+o.id)||sites.get(addr(o.chain,o.city,line)+'|'+o.id))
+  const localAddress=o.chain==='trgovina-krk'&&sites.get(addr(o.chain,village,line)+'|'+o.id)
+  const ntl=o.chain==='ntl'&&locality&&(sites.get(addr(o.chain,locality,line))||sites.get(addr(o.chain,o.city,line)))
+  const exact=sites.get(a+'|'+o.id)||alternate||localAddress||ntl
   let official=exact||(unique.get(a)===1&&sites.get(a))
   const sk=addr(o.chain,o.city,abbreviated(o.address)||'')
   if(!sites.has(a)&&shortCounts.get(sk)===1&&short.get(sk)?.size===1){
@@ -161,17 +269,37 @@ export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new
   const point=points?.get(addr('',o.city,o.address))
   const c=city(o.city)
   const centers=places.get(c)||(anchors.get(c)?.length>=3?anchors.get(c):[])
-  const sources={seed:seed[k],official,previous:backup[k],osm:point}
+  const sources={seed:seed[k],official,previous:backup[k],osm:point,directory:extra.get(a+"|"+o.id),poi:poi.get(k)}
   for(const [source,p] of Object.entries(sources)){
    if(!valid(p))continue
    if(source!=='seed'&&centers.length&&centers.every(q=>metres(q,p)>20000))continue
    if(source==='official'&&valid(point)&&metres(point,p)>500)continue
+   origins.set(k,source)
    out[k]=p
    counts[source]=(counts[source]||0)+1
    break
   }
   if(old&&!known.has(o.chain+'|'+o.id))added.push({...o,gps:!!out[k]})
  }
+ // Different addresses of the same chain must not share a locator's default pin.
+ const pins=new Map()
+ for(const o of stores){
+  const k=key(o)
+  if(!out[k])continue
+  const pin=o.chain+'|'+out[k]
+  if(!pins.has(pin))pins.set(pin,[])
+  pins.get(pin).push(o)
+ }
+ for(const group of pins.values()){
+  if(new Set(group.map(o=>street(o.address))).size<2)continue
+  for(const o of group){
+   const k=key(o)
+   if(seed[k]||backup[k])continue
+   counts[origins.get(k)]--
+   delete out[k]
+  }
+ }
+ for(const o of added)o.gps=!!out[key(o)]
  const report={date,stores:keys.size,located:Object.keys(out).length,counts,status,osm:!!points,newStores:old?added:null,missing:[...keys].filter(k=>!out[k])}
  return {out,report}
 }

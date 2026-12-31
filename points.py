@@ -14,4 +14,4 @@ for o in m.FileProcessor('hr.osm.pbf',m.osm.NODE|m.osm.WAY).with_locations().wit
   co=[(a.lon,a.lat) for a in o.nodes if a.location.valid()]
   if not co:continue
   x,y=[sum(v)/len(v) for v in zip(*co)]
- print(json.dumps([round(y,6),round(x,6),place,shop,t.get('name',''),t.get('brand',''),t.get('addr:city',''),t.get('addr:street','') or t.get('addr:place',''),num],ensure_ascii=False),file=f)
+ print(json.dumps([round(y,6),round(x,6),place,shop,t.get('name',''),t.get('brand',''),t.get('addr:city',''),t.get('addr:street','') or t.get('addr:place',''),num,t.get('ref','')],ensure_ascii=False),file=f)
