@@ -37,7 +37,7 @@ const coverage=await refresh(stores,date,dir)
 copyFileSync(dir+'/locations.json','public/locations.json')
 for(const file of ['scanner.js','ZXING-LICENSE.txt','WASM-LICENSE.txt'])copyFileSync(file,'public/'+file)
 const gpsSummary='GPS pokriva '+coverage.located.toLocaleString('hr-HR')+' od '+coverage.stores.toLocaleString('hr-HR')+' poslovnica u Hrvatskoj. '
-const html=readFileSync('index.html','utf8').replace('Prikazane su poslovnice s poznatim koordinatama. ',gpsSummary).replace("el.src='/scanner.js'","el.src='./scanner.js'").replace('<script>',()=>'<script>const priceRoot="./'+version+'/",priceDate="'+date+'";</script><script src="./static.js?v=filters1"></script><script>').replaceAll("await fetch('/","await staticFetch('/").replace('await fetch(url)','await staticFetch(url)')
+const html=readFileSync('index.html','utf8').replace('Prikazane su poslovnice s poznatim koordinatama. ',gpsSummary).replace("el.src='/scanner.js'","el.src='./scanner.js'").replace('<script>',()=>'<script>const priceRoot="./'+version+'/",priceDate="'+date+'";</script><script src="./static.js?v=eggs1"></script><script>').replaceAll("await fetch('/","await staticFetch('/").replace('await fetch(url)','await staticFetch(url)')
 writeFileSync('public/index.html',html)
 copyFileSync('static.js','public/static.js')
 copyFileSync('catalog-worker.js','public/catalog-worker.js')

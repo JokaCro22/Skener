@@ -240,6 +240,7 @@ nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
 <form id="productForm"><input type="search" enterkeyhint="search" maxlength="80" required id="term" aria-label="Naziv proizvoda" placeholder="Npr. wc papir"><button>Traži</button></form>
 <div id="examples"><button>WC papir</button><button>Mlijeko</button><button>Kava</button><button>Maslac</button></div>
 <div id="catalogCity"></div>
+<div id="eggChoice" hidden><label for="eggMode">Što tražiš?</label><select id="eggMode"><option value="fresh">Svježa kokošja jaja</option><option value="all">Sve što sadrži „jaja”</option></select><small>Provjeri odnosi li se cijena na komad ili cijelo pakiranje.</small></div>
 <p role="status" id="searchStatus">Upiši barem tri znaka ili odaberi prijedlog.</p>
 <div id="products"></div><button hidden id="more">Prikaži još</button>
 </section>
@@ -671,7 +672,7 @@ function productCard(o,first){
  const card=document.createElement('section')
  if(first&&sort.value!=='desc'){
  card.className='best'
- addText(card,'small',sort.value==='near'?'Najbliža ponuda':sort.value==='unit'?'Najniža cijena po roli':'Najniža cijena pakiranja')
+ addText(card,'small',sort.value==='near'?'Najbliža ponuda':sort.value==='unit'?'Najniža cijena po roli':term.value.trim().toLowerCase()==='jaja'?'Najniža cijena u cjeniku':'Najniža cijena pakiranja')
  }
  const top=addText(card,'div','');top.className='top'
  addText(top,'span',o.chain.toUpperCase().replaceAll('_',' '))
@@ -700,6 +701,7 @@ async function searchProducts(append=false){
  controller?.abort()
  controller=new AbortController()
  const q=term.value.trim()
+ $('#eggChoice').hidden=q.toLowerCase()!=='jaja'
  if(!append){shown=0;products.replaceChildren()}
  more.hidden=true
  if(q.replace(/\s/g,'').length<3){feedback.textContent='Upiši barem tri znaka.';return}
@@ -707,7 +709,7 @@ async function searchProducts(append=false){
  try{
  const region=await area(feedback)
  if(!region||id!==productRequest)return
- const params=new URLSearchParams({q,city:region.place,sort:sort.value,view:view.value,offset:shown})
+ const params=new URLSearchParams({q,eggMode:$('#eggMode').value,city:region.place,sort:sort.value,view:view.value,offset:shown})
  const response=await fetch('/search?'+params,{signal:controller.signal,distances:region.distances})
  if(!response.ok)throw Error()
  const d=await response.json()
@@ -719,7 +721,10 @@ async function searchProducts(append=false){
  feedback.textContent=d.total?'Prikazano '+shown+' od '+d.total+' ponuda · '+d.date.split('-').reverse().join('.')+'.'+(d.dry?' Broj rola procijenjen je iz naziva.':'')+(sort.value==='unit'?' Prikazana su samo pakiranja s poznatim brojem rola.':''):'Nema rezultata. Promijeni naziv, grad ili način sortiranja.'
  }catch{if(id===productRequest)feedback.textContent='Pretraga nije uspjela. Pritisni Traži za novi pokušaj.'}
 }
+$('#eggMode').onchange=()=>searchProducts()
 term.oninput=()=>{
+ $('#eggChoice').hidden=term.value.trim().toLowerCase()!=='jaja'
+ $('#eggMode').value='fresh'
  clearTimeout(delay);productRequest++;controller?.abort()
  products.replaceChildren();more.hidden=true
  if(sort.value==='unit')sort.value='asc'

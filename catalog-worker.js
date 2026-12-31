@@ -7,13 +7,22 @@ function rolls(title){
  const nums=[...t.matchAll(/\b([1-9]\d?)\s*(?:rola\b|role\b|roli\b|kom\b|\/1\b|[x×]\s*\d{3}\b)/g)].map(m=>Number(m[1]))
  return new Set(nums).size===1&&nums[0]<=48?nums[0]:null
 }
+function tableEggs(t){
+ if(!/\bjaja\b/.test(t))return false
+ if(/\b(?:za|bez|od|s|sa) jaja\b|\b(?:vaf|oblat|biskvit|oslik|stakl|stapic|offert|ukv|uzork|cok|usk|salvet|tubi|dek|pvc|vise|saren|vezic|objes|ukras|boj|pisan|slat|krem|kinder|mlijec|punjen|tekuc|paster|rezac|kuhal|tjesten|rezan|majone|keks|kutij|set|plastic|stirop|drven|vjes|kosar|salat|igrac|bombon|zelatin|kakao|marcip|prepel|patk|gusc|stalak|posud|spuzv|ambalaz|kalup|mutil|naljep|svijec|milka|lindt|ferrero)\w*|\d\s*(?:g|kg|ml|cm|mm)\b/.test(t))return false
+ return t==='jaja'||/\b(?:svj\b|svjez|konz\b|konzum(n\w*)?\b|koko|domac|uzgo|podni|slobodni|kavez|razred|klasa|bio\b|eko|agrokoka|lukac|luneta)\w*/.test(t)||
+ /^(?:bio )?jaja (?:(?:jaja|plodine|zito|galov|tomazin|farma|jaje|pu|s|m|l|xl) ){0,4}(?:6|10|12|15|18|20|24|30)\s*(?:1\b|kom\w*)(?:$| (?:pivac|piko|perfa|farma|agrkoka|agrokoka|samita|tomazin|galov|koka|m|l|s|xl|pak|ntl|podn|gala)\b)/.test(t)||
+ /\bjaja (?:s|m|l|xl)$/.test(t)
+}
+
 let cached='',rows=[],total=0
-function search({q,city,sort,offset,view,distances}){
+function search({q,city,sort,offset,view,distances,eggMode}){
  const term=normalize(q)
+ const eggs=term==='jaja'&&eggMode!=='all'
  const paper=/\b(wc|toal\w*)\b/.test(term)&&term.includes('papir')
  const dry=paper&&!term.includes('vlaz')
  const words=term.split(' ').filter(w=>!paper||!(/^(wc|toal\w*|papir)$/.test(w)))
- const key=JSON.stringify([term,city,view,sort,distances?[...distances]:null])
+ const key=JSON.stringify([term,eggs,city,view,sort,distances?[...distances]:null])
  const end=Number(offset)+20
  const compare=(a,b)=>(sort==='near'?a.distance-b.distance:sort==='unit'?a.unit-b.unit:sort==='desc'?b.price-a.price:a.price-b.price)||a.price-b.price||a.title.localeCompare(b.title,'hr')||a.branch-b.branch||a.code.localeCompare(b.code)
  if(cached!==key||end>rows.length&&rows.length<total){
@@ -35,6 +44,7 @@ function search({q,city,sort,offset,view,distances}){
  if(dry&&/\b(vlaz\w*|wet|vl|maram\w*)\b/.test(t))continue
  if(dry&&!term.includes("list")&&!term.includes("sloziv")&&/\b(listic\w*|sloziv\w*|100list|list\s+100)\b/.test(t))continue
  if(!words.every(w=>t.includes(w)))continue
+ if(eggs&&!tableEggs(t))continue
  const [code,title,groups]=JSON.parse(lines[i])
  const part=Number(code)%128
  if(shard!==part){flush();shard=part}

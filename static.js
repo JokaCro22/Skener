@@ -10,7 +10,7 @@ async function staticFetch(path,{signal,distances}={}){
  if(url.pathname==='/stores')return reply(shops)
  if(url.pathname==='/search'){
  if(!catalogThread){
- catalogThread=new Worker('./catalog-worker.js?v=filters1')
+ catalogThread=new Worker('./catalog-worker.js?v=eggs1')
  catalogThread.onmessage=({data})=>{
  if(data.progress){
  const el=document.querySelector('#searchStatus')
