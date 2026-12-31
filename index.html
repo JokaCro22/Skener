@@ -178,6 +178,18 @@ nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
 #bagRange button{padding:10px 12px;font-size:14px}
 #bagRange select{flex:1}
 #scope{font-weight:650}
+
+#filters{background:#edf5ee;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+#filters select{min-width:0;width:100%;font-size:14px;padding:11px 6px}
+#filters small{display:block;font-size:12px;line-height:1.45;margin:6px 0 0}
+#filters small:empty{display:none}
+.filterGrid{display:grid;grid-template-columns:1fr 1.15fr;gap:8px;margin-top:12px}
+.filterGrid>div{min-width:0}
+#filters #sort{margin:0}
+#bagRange button{white-space:nowrap}
+.branchOffer{display:flex;align-items:center;gap:8px;font-weight:700;background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:9px}
+.branchOffer small{display:block;font-weight:400;margin-top:4px}
+@media(max-width:390px){.filterGrid{grid-template-columns:1fr}}
 </style>
 <main><header><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#103b32"/><path d="M10 11v18m5-18v18m8-18v18m7-18v18" stroke="#c0fa80" stroke-width="2"/><path d="M19 11v18m7-18v18" stroke="#c0fa80"/><path d="M6 20h28" stroke="white" stroke-width="2"/></svg>Prođi jeftinije<small>Hrvatska · EUR</small></header>
 <nav aria-label="Način pretrage"><button id="scannerTab" aria-pressed="true">Skener</button><button id="productTab" aria-pressed="false">Pretraga</button><button id="bagTab" aria-pressed="false">Košarica<span id="bagCount">0</span></button></nav>
@@ -206,19 +218,28 @@ nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
 <input id="amount" inputmode="decimal" placeholder="npr. 2,49" autocomplete="off">
 <div id="verdict" role="status"></div></div></div>
 <button id="addScan">+ Dodaj u košaricu</button><button id="compare" aria-expanded="false">Usporedi s drugim trgovinama</button>
-<div id="comparison" hidden><div id="compareCity"><div id="cityPicker"><label for="city">Grad za usporedbu</label>
+<div id="comparison" hidden><div id="compareCity"><div id="filters"><label for="scope">Gdje uspoređujemo?</label>
+<select id="scope">
+<option value="auto">Grad odabrane trgovine</option>
+<option value="manual">Odaberi drugi grad</option>
+<option value="gps">U blizini moje lokacije</option>
+<option value="all">Cijela Hrvatska</option>
+</select>
+<div id="bagRange" hidden><select id="bagKm" aria-label="Radijus od moje lokacije"><option value="1">1 km</option><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option><option value="50">50 km</option></select><button id="refreshGps">Osvježi GPS</button></div>
+<small id="scopeNote" role="status"></small>
+
+<div id="cityPicker"><label for="city">Grad za usporedbu</label>
 <button id="city" aria-expanded="false" aria-controls="cityBox">Svi gradovi</button>
 <div id="cityBox" hidden><input id="citySearch" type="search" placeholder="Pretraži gradove" aria-label="Pretraži gradove" autocomplete="off" aria-controls="cities"><div id="cities"></div></div>
-</div></div><p id="count" role="status"></p><article></article></div></section>
+</div><div class="filterGrid"><div><label for="sort">Poredak</label>
+<select id="sort"><option value="asc">Najjeftinije prvo</option><option value="near" id="nearest">Najbliže prvo</option><option value="desc">Najskuplje prvo</option><option id="rolls" value="unit" hidden>Najniža cijena po roli</option></select>
+</div><div><label for="viewMode">Poslovnice</label><select id="viewMode"><option value="chain">Najjeftinija po lancu</option><option value="all">Sve poslovnice</option></select></div></div><small id="filterHint"></small></div></div><p id="count" role="status"></p><article></article></div></section>
 </div>
 <section id="catalog" hidden>
 <h1>Pronađi najjeftinije</h1>
 <form id="productForm"><input type="search" enterkeyhint="search" maxlength="80" required id="term" aria-label="Naziv proizvoda" placeholder="Npr. wc papir"><button>Traži</button></form>
 <div id="examples"><button>WC papir</button><button>Mlijeko</button><button>Kava</button><button>Maslac</button></div>
 <div id="catalogCity"></div>
-<label for="sort">Poredaj po cijeni</label>
-<select id="sort"><option value="asc">Najjeftinije pakiranje prvo</option><option value="desc">Najskuplje pakiranje prvo</option><option id="rolls" value="unit" hidden>Najniža cijena po roli</option></select>
-<small>Za svaki proizvod prikazana je najniža cijena po lancu i jedna poslovnica s tom cijenom.</small>
 <p role="status" id="searchStatus">Upiši barem tri znaka ili odaberi prijedlog.</p>
 <div id="products"></div><button hidden id="more">Prikaži još</button>
 </section>
@@ -235,21 +256,12 @@ nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
 <div class="bagActions"><button id="shopMore">+ Dodaj proizvode</button><button id="clearBag">Isprazni</button></div>
 </div>
 <div id="dealsView" hidden>
-<label for="scope">Gdje uspoređujemo?</label>
-<select id="scope">
-<option value="auto">Grad odabrane trgovine</option>
-<option value="manual">Odaberi drugi grad</option>
-<option value="gps">U blizini moje lokacije</option>
-<option value="all">Cijela Hrvatska</option>
-</select>
-<div id="bagRange" hidden><select id="bagKm" aria-label="Radijus od moje lokacije"><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option></select><button id="refreshGps">Osvježi GPS</button></div>
-<small id="scopeNote" role="status"></small>
-<div id="basketCity" hidden></div>
+<div id="basketCity"></div>
 <div id="basketSummary" role="status"></div>
 <div id="basketResults"></div></div>
 </section>
 <div id="toast" role="status" hidden></div>
-<footer>Cjenici trgovina dolaze s <a href="https://www.cijene.dev/">Cijene.dev</a> i sa <a href="https://novalis.hr/info-o-cijenama/">stranice Novalisa</a>. Provjera vrijedi za datum prikazanog cjenika. Popusti, kartice vjernosti i promjene tijekom dana mogu objasniti razliku. U usporedbi se prikazuje najniža cijena po lancu.</footer></main>
+<footer>Cjenici trgovina dolaze s <a href="https://www.cijene.dev/">Cijene.dev</a> i sa <a href="https://novalis.hr/info-o-cijenama/">stranice Novalisa</a>. Provjera vrijedi za datum prikazanog cjenika. Popusti, kartice vjernosti i promjene tijekom dana mogu objasniti razliku.</footer></main>
 <script>
 const $=s=>document.querySelector(s),code=$('#code'),city=$('#city'),result=$('#result'),video=$('video'),scan=$('#scan'),msg=t=>{$('#status').textContent=t;$('#status').classList.toggle('busy',t==='Tražim cijene…')}
 
@@ -355,39 +367,40 @@ async function lookup(value){
  result.hidden=false;amount.value='';toggle(false);show();$('#status').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }catch{msg('Dohvat nije uspio. Provjeri vezu i pokušaj ponovno.')}
 }
-function line(parent,tag,label,price){
- const el=document.createElement(tag),b=document.createElement('b')
- el.textContent=label;b.textContent=price.toFixed(2).replace('.',',')+' €';el.append(b);parent.append(el)
-}
-function render(){
- const list=$('article'),chains=new Map()
- list.replaceChildren();let n=0
- for(const o of comparison.offers){
- if(city.value&&city.value!==o.city.trim().toLocaleUpperCase('hr'))continue
- n++
- if(!chains.has(o.chain)){
- const el=document.createElement('details');chains.set(o.chain,el);list.append(el)
- line(el,'summary',o.chain.replaceAll('_',' '),o.price)
+async function render(){
+ const id=++renderId,source=comparison,list=$('article'),status=$('#count')
+ list.replaceChildren()
+ const region=await area(status)
+ if(!region||id!==renderId||source!==comparison)return
+ const offers=filterOffers(source.offers,region).map(o=>({...o,distance:region.distances?.get(key(o))}))
+ offers.sort((a,b)=>a.price-b.price||a.distance-b.distance)
+ const rows=view.value==='all'?offers:firstPerChain(offers,o=>o.chain)
+ if(sort.value==='near')rows.sort((a,b)=>a.distance-b.distance||a.price-b.price)
+ if(sort.value==='desc')rows.sort((a,b)=>b.price-a.price)
+ status.textContent=rows.length?'Prikazano '+rows.length+' od '+offers.length+' poslovnica · Lanaca '+new Set(offers.map(o=>o.chain)).size:'Nema cijena za ovo područje. Promijeni filtar.'
+ let i=0
+ function page(){
+ const end=Math.min(rows.length,i+20)
+ for(;i<end;i++){
+ const o=rows[i],card=addText(list,'div','')
+ card.className='branchOffer'
+ const name=addText(card,'span',o.chain.toUpperCase().replaceAll('_',' '))
+ addText(name,'small',o.city+' · '+o.address+(o.distance==null?'':' · '+distanceLabel(o.distance)))
+ addText(card,'b',eur(Math.round(o.price*100)))
  }
- line(chains.get(o.chain),'div',o.city+' · '+o.address,o.price)
+ if(i<rows.length){
+ const next=addText(list,'button','Prikaži još poslovnica')
+ next.onclick=()=>{next.remove();page()}
  }
- $('#count').textContent=!n&&city.value?'Za odabrani grad nema cijena za ovaj artikl.':'Lanaca '+chains.size+' · Poslovnica '+n
+ }
+ page()
 }
-
 
 const cityBox=$('#cityBox'),citySearch=$('#citySearch'),cities=$('#cities')
 function selectCity(name){
- if(!$('#basket').hidden && !$('#dealsView').hidden){
- if(!name){scope.value='all';changeScope();return}
- manualCity=name;city.value=name;city.textContent=name;closeCities();compareBag();return
- }
- city.value=name
- city.textContent=name||'Svi gradovi'
- try{localStorage.setItem('comparisonCity',name)}catch{}
- closeCities()
- if(comparison)render()
- if(!$('#catalog').hidden)searchProducts()
-
+ manualCity=name
+ scope.value=name?'manual':'all'
+ changeScope(true)
 }
 function closeCities(){
  cityBox.hidden=true
@@ -427,7 +440,7 @@ citySearch.onkeydown=e=>{
 }
 let savedCity=''
 try{savedCity=localStorage.getItem('comparisonCity')||''}catch{}
-selectCity(savedCity)
+
 
 const filter=$('#filter'),amount=$('#amount')
 let saved=''
@@ -468,7 +481,8 @@ function editStore(){
 }
 function choose(o,refresh){
  closeNearby()
- if(saved!==key(o))$('#scope').value='auto'
+
+ if(!prefs.area&&!manualCity&&!localStorageFilterChosen)scope.value='auto'
  saved=key(o)
  try{localStorage.setItem('branch',saved)}catch{}
  searchBox.hidden=true;choices.replaceChildren()
@@ -571,7 +585,7 @@ async function loadStores(){
  if(previous&&!filter.value)choose(previous,false)
  else {if(!previous)saved='';suggestions()}
  }catch{notice.textContent='Ne mogu učitati poslovnice. Dodirni polje za novi pokušaj.'}
- finally{loadingStores=false;if(!$('#basket').hidden){if(!$('#billView').hidden)updateBill();else changeScope()}}
+ finally{loadingStores=false;if(!basket.hidden&&!$('#billView').hidden)updateBill();else if(!catalog.hidden||!basket.hidden||comparison)changeScope()}
 }
 filter.oninput=()=>{closeNearby();suggestions()}
 filter.onclick=()=>{if(!ready&&!loadingStores)loadStores()}
@@ -606,6 +620,7 @@ async function toggle(open){
  $('#compare').textContent=open?'Sakrij usporedbu':'Usporedi s drugim trgovinama'
  closeCities()
  if(!open)return
+ syncFilters()
  if(!comparison){
  const request=seq
  $('article').replaceChildren()
@@ -626,7 +641,7 @@ $('#compare').onclick=()=>toggle($('#comparison').hidden)
 const catalog=$('#catalog'),term=$('#term'),products=$('#products'),sort=$('#sort'),more=$('#more'),feedback=$('#searchStatus')
 let productRequest=0,delay,shown=0,controller
 function switchPage(search){
- if(!basket.hidden)leaveScope()
+ productRequest++;controller?.abort();clearTimeout(delay)
  revision++
  $('#scannerPage').insertBefore($('#picker'),$('#panel'))
  closeNearby()
@@ -639,8 +654,9 @@ function switchPage(search){
  $('#scannerPage').hidden=search
  $('#productTab').setAttribute('aria-pressed',String(search))
  $('#scannerTab').setAttribute('aria-pressed',String(!search))
- $(search?'#catalogCity':'#compareCity').append($('#cityPicker'))
- city.disabled=!search&&!comparison
+ $(search?'#catalogCity':'#compareCity').append($('#filters'))
+ syncFilters();city.disabled=false
+ if(!search&&comparison&&!$('#comparison').hidden)render()
  if(search){
  term.focus({preventScroll:true})
  if(term.value.trim())searchProducts()
@@ -655,14 +671,14 @@ function productCard(o,first){
  const card=document.createElement('section')
  if(first&&sort.value!=='desc'){
  card.className='best'
- addText(card,'small',sort.value==='unit'?'Najniža cijena po roli':'Najniža cijena pakiranja')
+ addText(card,'small',sort.value==='near'?'Najbliža ponuda':sort.value==='unit'?'Najniža cijena po roli':'Najniža cijena pakiranja')
  }
  const top=addText(card,'div','');top.className='top'
  addText(top,'span',o.chain.toUpperCase().replaceAll('_',' '))
  addText(top,'strong',eur(Math.round(o.price*100)))
  if(o.count)addText(card,'small',o.count+' × '+o.unit.toFixed(3).replace('.',',')+' € po roli')
  addText(card,'h3',o.title)
- addText(card,'small',o.city+' · '+o.address)
+ addText(card,'small',o.city+' · '+o.address+(o.distance==null?'':' · '+distanceLabel(o.distance)))
  const add=addText(card,'button','+ Dodaj u košaricu')
  add.className='addItem'
  add.onclick=()=>addItem(o.code,o.title)
@@ -689,12 +705,14 @@ async function searchProducts(append=false){
  if(q.replace(/\s/g,'').length<3){feedback.textContent='Upiši barem tri znaka.';return}
  feedback.textContent='Tražim cijene…'
  try{
- const params=new URLSearchParams({q,city:city.value,sort:sort.value,offset:shown})
- const response=await fetch('/search?'+params,{signal:controller.signal})
+ const region=await area(feedback)
+ if(!region||id!==productRequest)return
+ const params=new URLSearchParams({q,city:region.place,sort:sort.value,view:view.value,offset:shown})
+ const response=await fetch('/search?'+params,{signal:controller.signal,distances:region.distances})
  if(!response.ok)throw Error()
  const d=await response.json()
  if(id!==productRequest)return
- $('#rolls').hidden=!d.dry
+ drySearch=d.dry;$('#rolls').hidden=!d.dry
  if(!d.dry&&sort.value==='unit'){sort.value='asc';return searchProducts()}
  for(const o of d.items)productCard(o,shown++===0)
  more.hidden=shown>=d.total
@@ -705,13 +723,13 @@ term.oninput=()=>{
  clearTimeout(delay);productRequest++;controller?.abort()
  products.replaceChildren();more.hidden=true
  if(sort.value==='unit')sort.value='asc'
- $('#rolls').hidden=true
+ drySearch=false;$('#rolls').hidden=true
  feedback.textContent='Upiši barem tri znaka.'
  if(term.value.trim().length>=3){feedback.textContent='Tražim cijene…';delay=setTimeout(()=>searchProducts(),420)}
 }
 $('#productForm').onsubmit=e=>{e.preventDefault();term.blur();searchProducts()}
-for(const b of document.querySelectorAll('#examples button'))b.onclick=()=>{term.value=b.textContent;sort.value='asc';searchProducts()}
-sort.onchange=()=>searchProducts()
+for(const b of document.querySelectorAll('#examples button'))b.onclick=()=>{term.value=b.textContent;term.oninput();searchProducts()}
+
 more.onclick=()=>searchProducts(true)
 const basket=$('#basket'),bagItems=$('#basketItems'),summaryBox=$('#basketSummary'),resultsBox=$('#basketResults')
 const bag=new Map(),prices=new Map()
@@ -753,8 +771,8 @@ $('#clearBag').onclick=()=>{
  bag.clear();persist();drawBag()
 }
 function openBag(){
- if(!basket.hidden)leaveScope()
- previousCity=city.value
+ productRequest++;controller?.abort();clearTimeout(delay)
+
  closeNearby()
  if(active)stop()
  $('#toast').hidden=true
@@ -763,7 +781,7 @@ function openBag(){
  basket.hidden=false
  for(const button of document.querySelectorAll('nav button'))button.setAttribute('aria-pressed',String(button.id==='bagTab'))
  $('#billPicker').append($('#picker'))
- $('#basketCity').append($('#cityPicker'))
+ $('#basketCity').append($('#filters'))
  city.disabled=false
  bagView(false)
  window.scrollTo(0,0)
@@ -777,7 +795,7 @@ function bagView(deals){
  $('#billTab').setAttribute('aria-pressed',String(!deals))
  $('#dealsTab').setAttribute('aria-pressed',String(deals))
  if(deals)changeScope()
- else {leaveScope();drawBag()}
+ else {drawBag()}
 }
 $('#billTab').onclick=()=>bagView(false)
 $('#dealsTab').onclick=()=>bagView(true)
@@ -879,42 +897,106 @@ function rankBranches(items,lists,place){
  return [...rows.values()].sort((a,b)=>b.parts.size-a.parts.size||a.sum-b.sum||label(a.shop).localeCompare(label(b.shop),'hr'))
 }
 
-const scope=$('#scope'),km=$('#bagKm'),scopeNote=$('#scopeNote')
-let manualCity='',previousCity='',rangeMap=null,rangeAccuracy=0
-function leaveScope(){
- rangeMap=null
- city.value=previousCity;city.textContent=previousCity||'Svi gradovi'
- if(scope.value==='gps')scope.value='auto'
+const scope=$('#scope'),km=$('#bagKm'),scopeNote=$('#scopeNote'),view=$('#viewMode')
+let rangeMap=null,rangeAccuracy=0,rangeTask=null,generation=0,renderId=0
+let manualCity=savedCity
+let prefs={},localStorageFilterChosen=false
+try{prefs=JSON.parse(localStorage.getItem('filters-v1')||'{}')||{}}catch{}
+function restore(el,value){
+ if([...el.options].some(o=>o.value===value))el.value=value
 }
-function changeScope(){
- closeCities()
+restore(scope,prefs.area||(manualCity?'manual':saved?'auto':'all'))
+restore(km,prefs.km)
+restore(view,prefs.view)
+restore(sort,prefs.sort)
+function areaCity(){
+ if(scope.value==='manual')return manualCity
+ if(scope.value==='auto')return shops.find(o=>key(o)===saved)?.city.trim().toLocaleUpperCase('hr')||''
+ return ''
+}
+function syncFilters(){
  const gps=scope.value==='gps',manual=scope.value==='manual'
  $('#bagRange').hidden=!gps
- $('#basketCity').hidden=!manual
- if(!gps)rangeMap=null
- if(manual){
- city.value=manualCity;city.textContent=manualCity||'Odaberi grad'
- city.disabled=false
- }
- compareBag()
- if(manual&&!manualCity&&cityBox.hidden)city.click()
+ $('#cityPicker').hidden=!manual
+ $('#nearest').disabled=!gps
+ if(!gps&&sort.value==='near')sort.value='asc'
+ $('#rolls').hidden=catalog.hidden||!drySearch
+ if($('#rolls').hidden&&sort.value==='unit')sort.value='asc'
+ city.value=manualCity
+ city.textContent=manualCity||'Odaberi grad'
+ scope.options[0].textContent='Grad trgovine'+(scope.value==='auto'&&areaCity()?' · '+areaCity():'')
+ scopeNote.textContent=gps?'Zračna udaljenost · samo poslovnice s koordinatama.'+(rangeMap?' GPS ±'+rangeAccuracy+' m.':''):scope.value==='auto'?'Grad prati odabranu trgovinu.':''
+ $('#filterHint').textContent=view.value==='all'?'Prikazuju se sve poslovnice s objavljenim cijenama.':!catalog.hidden?'Za svaki barkod prikazuje se najjeftinija poslovnica po lancu.':'Prikazuje se najjeftinija poslovnica po lancu.'
 }
-scope.onchange=changeScope
-km.onchange=()=>compareBag()
-$('#refreshGps').onclick=()=>{rangeMap=null;compareBag()}
+function changeScope(save=false){
+ closeCities()
+ syncFilters()
+ if(save){
+ localStorageFilterChosen=true
+ try{
+ localStorage.setItem('filters-v1',JSON.stringify({area:scope.value,km:km.value,view:view.value,sort:sort.value==='unit'?'asc':sort.value}))
+ localStorage.setItem('comparisonCity',manualCity)
+ }catch{notify('Postavke vrijede samo za ovu karticu.')}
+ }
+ if(!basket.hidden&&!$('#dealsView').hidden)compareBag()
+ else if(!catalog.hidden)searchProducts()
+ else if(comparison&&!$('#comparison').hidden)render()
+}
+for(const el of [scope,km,view,sort])el.onchange=()=>{
+ if(el===scope&&scope.value!=='gps'){generation++;rangeTask=null;rangeMap=null}
+ changeScope(true)
+ if(scope.value==='manual'&&!manualCity&&cityBox.hidden)city.click()
+}
+$('#refreshGps').onclick=()=>{generation++;rangeMap=null;rangeTask=null;changeScope()}
+async function area(status){
+ const place=areaCity()
+ if(scope.value==='auto'&&!place){status.textContent=loadingStores?'Učitavam poslovnice…':'Odaberi trgovinu ili promijeni područje.';return}
+ if(scope.value==='manual'&&!place){status.textContent='Odaberi grad za usporedbu.';return}
+ if(scope.value!=='gps')return {place}
+ if(!ready){status.textContent=loadingStores?'Učitavam poslovnice…':'Ne mogu učitati poslovnice. Osvježi GPS.';return}
+ const token=generation
+ if(!rangeMap){
+ status.textContent='Određujem lokaciju…'
+ try{await (rangeTask??=loadRange(token))}
+ catch(e){
+ if(token===generation){
+ rangeTask=null
+ status.textContent=({1:'Dopusti lokaciju ili odaberi grad.',2:'Lokacija nije dostupna. Uključi GPS.',3:'Lokacija nije određena na vrijeme. Osvježi GPS.',4:'GPS nije dostupan u ovom pregledniku.'})[e.code]||'Lokacije nisu učitane. Osvježi GPS ili odaberi grad.'
+ }
+ return
+ }
+ }
+ if(token!==generation||!rangeMap)return
+ syncFilters()
+ return {place:'',distances:new Map([...rangeMap].filter(([,m])=>m<=Number(km.value)*1000))}
+}
+function filterOffers(offers,{place,distances}){
+ return offers.filter(o=>distances?distances.has(key(o)):!place||o.city.trim().toLocaleUpperCase('hr')===place)
+}
+function firstPerChain(rows,chain){
+ const seen=new Set()
+ return rows.filter(row=>{
+ const id=chain(row)
+ if(seen.has(id))return false
+ seen.add(id);return true
+ })
+}
+let drySearch=false
+syncFilters()
+
 function distanceLabel(m){
  return m<50?'< 50 m':m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km'
 }
 async function loadRange(id){
  if(!navigator.geolocation||!window.isSecureContext)throw {code:4}
  const {coords}=await new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,maximumAge:0,timeout:14000}))
- if(id!==revision)return
+ if(id!==generation)return
  if(!locations){
  const res=await window.fetch(gpsFile)
  if(!res.ok)throw Error('Lokacije')
  locations=await res.json()
  }
- if(id!==revision)return
+ if(id!==generation)return
  rangeMap=new Map()
  rangeAccuracy=Math.ceil(coords.accuracy)
  for(const shop of shops){
@@ -940,30 +1022,10 @@ function offerRow(row,items,container){
 async function compareBag(){
  const id=++revision,items=[...bag.values()]
  resultsBox.replaceChildren()
- const mode=scope.value,selectedShop=shops.find(o=>key(o)===saved)
- const place=mode==='auto'?selectedShop?.city.trim().toLocaleUpperCase('hr'):mode==='manual'?manualCity:''
- scope.options[0].textContent='Grad trgovine'+(selectedShop?' · '+selectedShop.city:'')
- scopeNote.textContent=mode==='auto'?'Grad se mijenja zajedno s odabranom poslovnicom.':mode==='manual'?'Odabir vrijedi samo za košaricu.':mode==='all'?'Usporedba svih poslovnica u Hrvatskoj.':'Zračna udaljenost od tvoje GPS lokacije. Samo poslovnice s poznatim koordinatama. © OpenStreetMap suradnici.'
  if(!items.length){summaryBox.textContent='Košarica je prazna. Dodaj proizvod iz pretrage ili nakon skeniranja.';return}
  if(!ready){summaryBox.textContent=loadingStores?'Učitavam poslovnice…':'Ne mogu učitati poslovnice. ';if(!loadingStores)addText(summaryBox,'button','Pokušaj ponovno').onclick=loadStores;return}
- if(mode==='auto'&&!place){
- summaryBox.textContent='Za automatsku usporedbu odaberi trgovinu ili promijeni područje pretrage. '
- addText(summaryBox,'button','Odaberi trgovinu').onclick=()=>{bagView(false);editStore()}
- return
- }
- if(mode==='manual'&&!place){summaryBox.textContent='Odaberi grad za usporedbu.';return}
- if(mode==='gps'){
- if(!rangeMap){
- summaryBox.textContent='Određujem lokaciju…'
- try{await loadRange(id)}catch(e){
- if(id!==revision)return
- summaryBox.textContent=({1:'Pristup lokaciji je odbijen. Dopusti lokaciju ili odaberi grad.',2:'Lokacija nije dostupna. Uključi GPS ili odaberi grad.',3:'Lokacija nije određena na vrijeme. Pritisni Osvježi GPS.',4:'Preglednik ne podržava lokaciju. Odaberi grad.'})[e.code]||'Lokacije nisu učitane. Pritisni Osvježi GPS.'
- return
- }
- if(id!==revision)return
- }
- scopeNote.textContent+=' Točnost GPS-a oko '+rangeAccuracy+' m.'
- }
+ const region=await area(summaryBox)
+ if(!region||id!==revision)return
  summaryBox.textContent='Uspoređujem cijene u poslovnicama…'
  try{
  const lists=[]
@@ -973,25 +1035,25 @@ async function compareBag(){
  }
  if(lists.some(l=>l.date!==lists[0].date)){prices.clear();throw Error('date')}
  const allRows=rankBranches(items,lists,'')
- const rows=allRows.filter(row=>{
- if(mode==='gps'){
- row.distance=rangeMap.get(key(row.shop))
- return row.distance<=Number(km.value)*1000
- }
- return !place||row.shop.city.trim().toLocaleUpperCase('hr')===place
- })
- if(mode==='gps')rows.sort((a,b)=>b.parts.size-a.parts.size||a.sum-b.sum||a.distance-b.distance)
+ const candidates=allRows.filter(({shop})=>region.distances?region.distances.has(key(shop)):!region.place||shop.city.trim().toLocaleUpperCase('hr')===region.place)
+ if(region.distances)for(const row of candidates)row.distance=region.distances.get(key(row.shop))
+ candidates.sort((a,b)=>b.parts.size-a.parts.size||a.sum-b.sum||a.distance-b.distance)
+ const rows=view.value==='all'?candidates:firstPerChain(candidates,r=>r.shop.chain)
  const full=rows.filter(r=>r.parts.size===items.length)
  const partial=rows.filter(r=>r.parts.size<items.length)
- const best=full[0]
+ const best=full[0],highest=full.at(-1)
+ function order(a,b){
+ return b.parts.size-a.parts.size||(sort.value==='near'?a.distance-b.distance:sort.value==='desc'?b.sum-a.sum:0)||a.sum-b.sum
+ }
+ full.sort(order);partial.sort(order)
  if(best){
  summaryBox.textContent='Najjeftinija cijela košarica'
  addText(summaryBox,'strong',eur(best.sum))
- addText(summaryBox,'span',label(best.shop)+(mode==='gps'?' · '+distanceLabel(best.distance):''))
+ addText(summaryBox,'span',label(best.shop)+(region.distances?' · '+distanceLabel(best.distance):''))
  const my=saved?allRows.find(r=>key(r.shop)===saved&&r.parts.size===items.length):null
  if(my&&my.sum>best.sum)addText(summaryBox,'small','Ušteda u odnosu na odabranu poslovnicu '+eur(my.sum-best.sum))
  else if(my)addText(summaryBox,'small',my.sum===best.sum?'Tvoja poslovnica ima jednaku najnižu cijenu.':'Tvoja poslovnica je jeftinija za '+eur(best.sum-my.sum))
- else if(full.at(-1).sum>best.sum)addText(summaryBox,'small','Razlika do najskuplje potpune košarice '+eur(full.at(-1).sum-best.sum))
+ else if(highest.sum>best.sum)addText(summaryBox,'small','Razlika do najskuplje potpune košarice '+eur(highest.sum-best.sum))
  }else summaryBox.textContent=rows.length?'Nijedna poslovnica nema objavljene cijene za sve artikle.':'Nema cijena za ovo područje. Promijeni grad ili radijus.'
  addText(summaryBox,'small','Cjenik od '+lists[0].date.split('-').reverse().join('.')+'. · Isti barkodovi u jednoj poslovnici. Dostupnost nije potvrđena.')
  function group(title,entries){

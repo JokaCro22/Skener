@@ -3,14 +3,14 @@ const waiting=new Map()
 function staticStores(){
  return storeRequest??=fetch(priceRoot+'stores.json').then(r=>r.json()).catch(e=>{storeRequest=null;throw e})
 }
-async function staticFetch(path,{signal}={}){
+async function staticFetch(path,{signal,distances}={}){
  const url=new URL(path,location.href),p=url.searchParams
  const shops=await staticStores()
  const reply=data=>({ok:true,json:async()=>data})
  if(url.pathname==='/stores')return reply(shops)
  if(url.pathname==='/search'){
  if(!catalogThread){
- catalogThread=new Worker('./catalog-worker.js')
+ catalogThread=new Worker('./catalog-worker.js?v=filters1')
  catalogThread.onmessage=({data})=>{
  if(data.progress){
  const el=document.querySelector('#searchStatus')
@@ -31,7 +31,7 @@ async function staticFetch(path,{signal}={}){
  const id=++staticId
  waiting.set(id,{resolve,reject})
  signal?.addEventListener('abort',()=>{waiting.delete(id);reject(Error('Prekinuto'))},{once:true})
- catalogThread.postMessage({id,params:Object.fromEntries(p),date:priceDate})
+ catalogThread.postMessage({id,params:{...Object.fromEntries(p),distances},date:priceDate})
  })
  }
  const code=p.get('code'),matches=new Map()
