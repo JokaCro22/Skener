@@ -1,4 +1,4 @@
-# Skener
+# Prođi jeftinije
 
 Besplatna nekomercijalna usporedba cijena iz hrvatskih trgovina. Izvor su dnevni cjenici s https://www.cijene.dev/. Podaci ne potvrđuju stanje zaliha.
 
