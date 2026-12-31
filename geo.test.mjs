@@ -17,3 +17,7 @@ assert.equal(resolveStores({stores:[{...next,city:'Rijeka'}],sites}).report.loca
 assert(compatible('M. Gupca 24','Matije Gupca 24'))
 assert(!compatible('M. Gupca 24','Matije Gupca 24a'))
 assert(!compatible('Marka Gupca 24','Matije Gupca 24'))
+const places=new Map([['pozega',[[45.34,17.68]]]])
+assert.equal(resolveStores({stores:[next],places,backup:{[key(next)]:[45.79,16.3]}}).report.located,0)
+places.get('pozega').push([45.79,16.3])
+assert.equal(resolveStores({stores:[next],places,backup:{[key(next)]:[45.79,16.3]}}).report.located,1)

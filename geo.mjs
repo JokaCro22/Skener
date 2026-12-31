@@ -71,7 +71,7 @@ async function retailers(chain,put){
  }
  }
 }
-async function osm(wanted){
+async function osm(wanted,places){
  const map=new Map()
  if(process.env.GITHUB_ACTIONS){
   const python='.geo-env/bin/python'
@@ -82,7 +82,12 @@ async function osm(wanted){
  }
  if(!existsSync('points.ndjson'))throw Error('Nema lokalnog izvoda')
  for await(const line of createInterface({input:createReadStream('points.ndjson')})){
-  const [y,x,,,,,c,s,n]=JSON.parse(line)
+  const [y,x,kind,,name,,c,s,n]=JSON.parse(line)
+  if(name&&['city','town','village','hamlet'].includes(kind)){
+   const k=city(name)
+   if(!places.has(k))places.set(k,[])
+   places.get(k).push([y,x])
+  }
   if(!c||!s||!n)continue
   const k=addr('',c,s+' '+n)
   if(wanted.has(k))add(map,k,[+y.toFixed(6),+x.toFixed(6)])
@@ -96,11 +101,11 @@ async function previous(){
 }
 export async function refresh(stores,date,dir){
  const seed=JSON.parse(readFileSync('locations.json'))
- const sites=new Map(),short=new Map(),status={}
+ const places=new Map(),sites=new Map(),short=new Map(),status={}
  const chains=['konzum','trgovina-krk','ntl','boso','bakmaz','tommy','pivac','plodine']
  const [old,backup,points]=await Promise.all([
   previous().catch(()=>null),get(base+'locations.json').then(JSON.parse).catch(()=>({})),
-  osm(new Set(stores.map(o=>addr('',o.city,o.address)))).catch(e=>{console.warn('OSM',e.message.slice(0,180));return null}),
+  osm(new Set(stores.map(o=>addr('',o.city,o.address))),places).catch(e=>{console.warn('OSM',e.message.slice(0,180));return null}),
   ...chains.map(async chain=>{
    let count=0
    try{
@@ -122,13 +127,19 @@ export async function refresh(stores,date,dir){
    status[chain]=count
   })
  ])
- const {out,report}=resolveStores({stores,date,seed,old,sites,short,backup,points,status})
+ const {out,report}=resolveStores({stores,date,seed,old,sites,short,backup,points,status,places})
  console.log('GPS',report.located,report.counts,status,'Nove poslovnice',report.newStores?.length)
  writeFileSync(dir+'/locations.json',JSON.stringify(out))
  writeFileSync(dir+'/coverage.json',JSON.stringify(report))
  return report
 }
-export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new Map(),backup={},points,status}){
+export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new Map(),backup={},points,status,places=new Map()}){
+ const anchors=new Map()
+ for(const [k,p] of Object.entries(seed)){
+  const c=city(k.split('|')[2])
+  if(!anchors.has(c))anchors.set(c,[])
+  anchors.get(c).push(p)
+ }
  const known=new Set(old?.map(o=>o.chain+'|'+o.id))
  const out={},added=[],counts={},keys=new Set(stores.map(key))
  const unique=new Map(),shortCounts=new Map()
@@ -148,9 +159,12 @@ export function resolveStores({stores,date,seed={},old,sites=new Map(),short=new
    if(compatible(o.address,other))official=p
   }
   const point=points?.get(addr('',o.city,o.address))
+  const c=city(o.city)
+  const centers=places.get(c)||(anchors.get(c)?.length>=3?anchors.get(c):[])
   const sources={seed:seed[k],official,previous:backup[k],osm:point}
   for(const [source,p] of Object.entries(sources)){
    if(!valid(p))continue
+   if(source!=='seed'&&centers.length&&centers.every(q=>metres(q,p)>20000))continue
    if(source==='official'&&valid(point)&&metres(point,p)>500)continue
    out[k]=p
    counts[source]=(counts[source]||0)+1
