@@ -188,7 +188,7 @@ nav button{font-size:clamp(12px,3.35vw,14px);white-space:nowrap}
 <div id="nearby" hidden>
 <small id="geoMessage" role="status"></small><div id="geoOptions" hidden><input type="search" id="geoFilter" aria-label="Pretraži obližnje trgovine" placeholder="Trgovina ili ulica"><select id="radius" aria-label="Udaljenost"><option value="2000">2 km</option><option value="10000">10 km</option></select></div><div id="nearList"></div>
 <button id="geoRetry">Pokušaj ponovno</button><button id="geoClose">Zatvori</button>
-<small>Lokacija se obrađuje samo na uređaju. Prikazane su poslovnice s poznatim koordinatama. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap suradnici</a> · <a href="./locations.json">Podaci ODbL</a> · <a href="https://github.com/JokaCro22/Skener#lokacije-poslovnica">Izvori lokacija</a></small>
+<small>Lokacija se obrađuje samo na uređaju. Prikazane su poslovnice s poznatim koordinatama. Ako trgovine nema na karti, potraži je po nazivu ili adresi. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap suradnici</a> · <a id="gpsData" href="./locations.json">Podaci ODbL</a> · <a href="https://github.com/JokaCro22/Skener#lokacije-poslovnica">Izvori lokacija</a></small>
 </div>
 <div id="searchBox"><label for="filter">Odaberi trgovinu</label>
 <div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="filter" type="search" autocomplete="off" placeholder="Naziv trgovine, grad ili ulica" aria-controls="choices"></div>
@@ -484,6 +484,8 @@ function choose(o,refresh){
 }
 
 const near=$('#near'),nearby=$('#nearby'),nearList=$('#nearList'),geoMessage=$('#geoMessage')
+const gpsFile=(typeof priceRoot==='string'?priceRoot:'./')+'locations.json'
+document.querySelector('#gpsData').href=gpsFile
 let gpsRequest=0,locations,nearMatches=[],gpsAccuracy
 const radius=$('#radius'),geoFilter=$('#geoFilter')
 function drawNearby(){
@@ -534,7 +536,7 @@ async function locate(){
  const position=await new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,maximumAge:0,timeout:14000}))
  if(id!==gpsRequest)return
  if(!locations){
- const res=await window.fetch('./locations.json')
+ const res=await window.fetch(gpsFile)
  if(!res.ok)throw Error('locations')
  locations=await res.json()
  }
@@ -908,7 +910,7 @@ async function loadRange(id){
  const {coords}=await new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:true,maximumAge:0,timeout:14000}))
  if(id!==revision)return
  if(!locations){
- const res=await window.fetch('./locations.json')
+ const res=await window.fetch(gpsFile)
  if(!res.ok)throw Error('Lokacije')
  locations=await res.json()
  }
